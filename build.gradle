@@ -3,7 +3,7 @@ plugins {
     id 'application'
 }
 
-group = 'com.ferreira1911.hero'
+group = 'com.project.t02g05'
 version = '1.0-SNAPSHOT'
 
 repositories {
@@ -20,5 +20,5 @@ test {
 }
 
 application {
-    mainClass.set('com.ferreira1911.hero.Main')
+    mainClass.set('Main')
 }
