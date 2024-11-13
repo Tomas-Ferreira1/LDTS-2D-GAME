@@ -1,0 +1,43 @@
+package com.game.platform.view;
+
+import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.terminal.Terminal;
+import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
+import com.googlecode.lanterna.screen.Screen;
+
+import java.io.IOException;
+
+public class GameView {
+    private Screen screen;
+
+    public GameView() {
+        try {
+            TerminalSize terminalSize = new TerminalSize(150, 40);
+            DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory().setInitialTerminalSize(terminalSize);
+            Terminal terminal = terminalFactory.createTerminal();
+            screen = new com.googlecode.lanterna.screen.TerminalScreen(terminal);
+            screen.setCursorPosition(null);
+            screen.startScreen();
+            screen.doResizeIfNecessary();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void render() {
+        try {
+            screen.clear();
+            screen.refresh();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void close() {
+        try {
+            screen.stopScreen();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
