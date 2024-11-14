@@ -9,11 +9,13 @@ public class Arena {
     private int width;
     private int height;
     private Player player;
+    private Monster monster;
 
-    public Arena(int width, int height, Player player){
+    public Arena(int width, int height, Player player, Monster monster){
         this.width = width;
         this.height = height;
         this.player = player;
+        this.monster = monster;
     }
 
     public Player getPlayer(){
@@ -25,5 +27,8 @@ public class Arena {
         graphics.fillRectangle(new TerminalPosition(0,0), new TerminalSize(width, height), ' ');
 
         player.draw(graphics);
+        monster.draw(graphics);
     }
+
+
 }
