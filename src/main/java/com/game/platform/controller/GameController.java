@@ -39,8 +39,8 @@ public class GameController {
         switch (keyStroke.getKeyType()){
             case ArrowUp -> arena.getPlayer().moveUp();
             case ArrowDown -> arena.getPlayer().moveDown();
-            case ArrowLeft -> arena.getPlayer().moveLeft();
-            case ArrowRight -> arena.getPlayer().moveRight();
+            case ArrowLeft -> arena.getMap().moveLeft();
+            case ArrowRight -> arena.getMap().moveRight(arena.getWidth());
         }
     }
 

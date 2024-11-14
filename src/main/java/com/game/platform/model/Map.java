@@ -10,6 +10,8 @@ public class Map {
     private int height;
     private char[][] map;
 
+    private int mapMoveX = 0;
+
     public Map(String filePath) {
         loadFromFile(filePath);
     }
@@ -45,13 +47,27 @@ public class Map {
         }
     }
 
+    public void moveRight(int arenaWidth) {
+        if(mapMoveX + arenaWidth < width){
+            mapMoveX++;
+        }
+    }
+
+    public void moveLeft() {
+        if(mapMoveX > 0){
+            mapMoveX--;
+        }
+    }
+
     public void draw(TextGraphics graphics, int arenaWidth, int arenaHeight) {
         for (int row = 0; row < arenaHeight; row++) {
             for (int col = 0; col < arenaWidth; col++) {
                 if (row < height && col < width) {
-                    char ch = map[row][col];
-                    if (ch != '\0') {
-                        graphics.putString(new TerminalPosition(col, row), String.valueOf(ch));
+                    if(col + mapMoveX < width){
+                        char ch = map[row][col + mapMoveX];
+                        if (ch != '\0') {
+                            graphics.putString(new TerminalPosition(col, row), String.valueOf(ch));
+                        }
                     }
                 }
             }

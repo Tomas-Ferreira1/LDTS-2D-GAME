@@ -21,10 +21,16 @@ public class Arena {
     public Player getPlayer(){
         return player;
     }
+    public Map getMap(){
+        return map;
+    }
+    public int getWidth(){
+        return width;
+    }
 
     public void draw(TextGraphics graphics){
-        /*graphics.setBackgroundColor(TextColor.Factory.fromString("#87CEEB"));
-        graphics.fillRectangle(new TerminalPosition(0,0), new TerminalSize(width, height), ' ');*/
+        graphics.setBackgroundColor(TextColor.Factory.fromString("#87CEEB"));
+        graphics.fillRectangle(new TerminalPosition(0,0), new TerminalSize(width, height), ' ');
         map.draw(graphics, width, height);
         player.draw(graphics);
     }
