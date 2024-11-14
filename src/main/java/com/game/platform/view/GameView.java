@@ -1,6 +1,10 @@
 package com.game.platform.view;
 
+import com.game.platform.model.Arena;
+import com.game.platform.model.Player;
 import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.screen.Screen;
@@ -24,9 +28,10 @@ public class GameView {
         }
     }
 
-    public void render() {
+    public void render(Arena arena){
         try {
             screen.clear();
+            arena.draw(screen.newTextGraphics());
             screen.refresh();
         } catch (IOException e) {
             e.printStackTrace();
@@ -39,5 +44,9 @@ public class GameView {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public KeyStroke getInput() throws IOException {
+        return screen.readInput();
     }
 }
