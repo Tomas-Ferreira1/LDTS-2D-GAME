@@ -9,11 +9,13 @@ public class Arena {
     private int width;
     private int height;
     private Player player;
+    private Map map;
 
     public Arena(int width, int height, Player player){
         this.width = width;
         this.height = height;
         this.player = player;
+        this.map = new Map("src/main/resources/Maps/map1.txt");
     }
 
     public Player getPlayer(){
@@ -21,9 +23,9 @@ public class Arena {
     }
 
     public void draw(TextGraphics graphics){
-        graphics.setBackgroundColor(TextColor.Factory.fromString("#87CEEB"));
-        graphics.fillRectangle(new TerminalPosition(0,0), new TerminalSize(width, height), ' ');
-
+        /*graphics.setBackgroundColor(TextColor.Factory.fromString("#87CEEB"));
+        graphics.fillRectangle(new TerminalPosition(0,0), new TerminalSize(width, height), ' ');*/
+        map.draw(graphics, width, height);
         player.draw(graphics);
     }
 }
