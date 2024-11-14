@@ -16,8 +16,12 @@ public class Arena {
         this.player = player;
     }
 
+    public Player getPlayer(){
+        return player;
+    }
+
     public void draw(TextGraphics graphics){
-        graphics.setBackgroundColor(TextColor.Factory.fromString("#336699"));
+        graphics.setBackgroundColor(TextColor.Factory.fromString("#87CEEB"));
         graphics.fillRectangle(new TerminalPosition(0,0), new TerminalSize(width, height), ' ');
 
         player.draw(graphics);

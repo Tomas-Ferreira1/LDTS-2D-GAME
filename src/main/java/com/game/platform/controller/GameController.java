@@ -4,7 +4,6 @@ import com.game.platform.model.Arena;
 import com.game.platform.model.Player;
 import com.game.platform.view.GameView;
 import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.input.KeyType;
 
 import java.io.IOException;
 
@@ -25,9 +24,23 @@ public class GameController {
     }
 
     public void run(){
-        while(true) {
-            gameView.render(this.arena);
-            KeyStroke keyStroke;
+        try {
+            while(true) {
+                gameView.render(this.arena);
+                KeyStroke keyStroke = gameView.getInput();
+                processKey(keyStroke);
+            }
+        } catch (IOException e){
+            e.printStackTrace();
+        }
+    }
+
+    private void processKey(KeyStroke keyStroke) {
+        switch (keyStroke.getKeyType()){
+            case ArrowUp -> arena.getPlayer().moveUp();
+            case ArrowDown -> arena.getPlayer().moveDown();
+            case ArrowLeft -> arena.getPlayer().moveLeft();
+            case ArrowRight -> arena.getPlayer().moveRight();
         }
     }
 

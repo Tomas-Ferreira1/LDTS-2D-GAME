@@ -4,6 +4,7 @@ import com.game.platform.model.Arena;
 import com.game.platform.model.Player;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.screen.Screen;
@@ -43,5 +44,9 @@ public class GameView {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public KeyStroke getInput() throws IOException {
+        return screen.readInput();
     }
 }
