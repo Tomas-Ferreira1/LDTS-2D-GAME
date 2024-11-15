@@ -41,4 +41,10 @@ public class Player {
         graphics.setForegroundColor(TextColor.Factory.fromString("#FFFF33"));
         graphics.putString(new TerminalPosition(x, y), "@");
     }
+
+    public void setPosition(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
 }

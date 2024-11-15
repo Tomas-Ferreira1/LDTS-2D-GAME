@@ -15,7 +15,7 @@ public class Arena {
         this.width = width;
         this.height = height;
         this.player = player;
-        this.map = new Map("src/main/resources/Maps/map1.txt");
+        this.map = new Map("src/main/resources/Maps/map1.txt",player);
     }
 
     public Player getPlayer(){

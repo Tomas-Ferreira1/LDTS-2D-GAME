@@ -2,6 +2,7 @@ package com.game.platform.model;
 
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.TextColor;
 
 import java.io.*;
 
@@ -9,10 +10,12 @@ public class Map {
     private int width;
     private int height;
     private char[][] map;
+    private Player player;
 
     private int mapMoveX = 0;
 
-    public Map(String filePath) {
+    public Map(String filePath, Player player) {
+        this.player = player;
         loadFromFile(filePath);
     }
 
@@ -38,6 +41,10 @@ public class Map {
             while ((line = br.readLine()) != null) {
                 for (int col = 0; col < line.length(); col++) {
                     map[row][col] = line.charAt(col);
+                    if (line.charAt(col) == 'P') {
+                        player.setPosition(col, row);
+                        map[row][col] = ' ';
+                    }
                 }
                 row++;
             }
@@ -60,6 +67,8 @@ public class Map {
     }
 
     public void draw(TextGraphics graphics, int arenaWidth, int arenaHeight) {
+        graphics.setForegroundColor(TextColor.Factory.fromString("#000000"));
+
         for (int row = 0; row < arenaHeight; row++) {
             for (int col = 0; col < arenaWidth; col++) {
                 if (row < height && col < width) {

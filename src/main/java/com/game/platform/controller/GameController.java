@@ -14,7 +14,7 @@ public class GameController {
     public GameController(GameView gameView) {
         this.gameView = gameView;
 
-        Player player = new Player(0,30);
+        Player player = new Player(0,0);
         this.arena = new Arena(150,40,player);
     }
 
