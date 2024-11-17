@@ -13,7 +13,7 @@ public class Walls {
     }
 
     public void draw(TextGraphics graphics) {
-        graphics.setBackgroundColor(com.googlecode.lanterna.TextColor.Factory.fromString("#A52A2A"));
+        graphics.setBackgroundColor(com.googlecode.lanterna.TextColor.Factory.fromString("#6A4E23"));
         graphics.putString(new TerminalPosition(x, y), String.valueOf(' '));
     }
 
