@@ -14,8 +14,7 @@ public class GameController {
 
     public GameController(GameView gameView) {
         this.gameView = gameView;
-
-        Player player = new Player(0,30);
+        Player player = new Player(0,0);
         Monster monster = new Monster(10, 30);
         this.arena = new Arena(150,40,player, monster);
     }
@@ -41,8 +40,8 @@ public class GameController {
         switch (keyStroke.getKeyType()){
             case ArrowUp -> arena.getPlayer().moveUp();
             case ArrowDown -> arena.getPlayer().moveDown();
-            case ArrowLeft -> arena.getPlayer().moveLeft();
-            case ArrowRight -> arena.getPlayer().moveRight();
+            case ArrowLeft -> arena.getMap().moveLeft();
+            case ArrowRight -> arena.getMap().moveRight(arena.getWidth());
         }
     }
 
