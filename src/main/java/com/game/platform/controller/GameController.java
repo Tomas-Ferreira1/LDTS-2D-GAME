@@ -1,6 +1,7 @@
 package com.game.platform.controller;
 
 import com.game.platform.model.Arena;
+import com.game.platform.model.Monster;
 import com.game.platform.model.Player;
 import com.game.platform.view.GameView;
 import com.googlecode.lanterna.input.KeyStroke;
@@ -13,9 +14,9 @@ public class GameController {
 
     public GameController(GameView gameView) {
         this.gameView = gameView;
-
         Player player = new Player(0,0);
-        this.arena = new Arena(150,40,player);
+        Monster monster = new Monster(10, 30);
+        this.arena = new Arena(150,40,player, monster);
     }
 
     public void startGame() {
