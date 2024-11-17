@@ -5,17 +5,20 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.TextColor;
 
 import java.io.*;
+import java.util.List;
 
 public class Map {
     private int width;
     private int height;
     private char[][] map;
     private Player player;
+    private List<Walls> walls;
 
     private int mapMoveX = 0;
 
-    public Map(String filePath, Player player) {
+    public Map(String filePath, Player player, List<Walls> walls) {
         this.player = player;
+        this.walls = walls;
         loadFromFile(filePath);
     }
 
@@ -45,6 +48,10 @@ public class Map {
                         player.setPosition(col, row);
                         map[row][col] = ' ';
                     }
+
+                    if(line.charAt(col) == '-'){
+                        walls.add(new Walls(col,row));
+                    }
                 }
                 row++;
             }
@@ -63,23 +70,6 @@ public class Map {
     public void moveLeft() {
         if(mapMoveX > 0){
             mapMoveX--;
-        }
-    }
-
-    public void draw(TextGraphics graphics, int arenaWidth, int arenaHeight) {
-        graphics.setForegroundColor(TextColor.Factory.fromString("#000000"));
-
-        for (int row = 0; row < arenaHeight; row++) {
-            for (int col = 0; col < arenaWidth; col++) {
-                if (row < height && col < width) {
-                    if(col + mapMoveX < width){
-                        char ch = map[row][col + mapMoveX];
-                        if (ch != '\0') {
-                            graphics.putString(new TerminalPosition(col, row), String.valueOf(ch));
-                        }
-                    }
-                }
-            }
         }
     }
 }
