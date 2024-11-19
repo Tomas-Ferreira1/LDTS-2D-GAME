@@ -2,7 +2,7 @@ package com.game.platform.controller.game;
 
 import com.game.platform.Application;
 import com.game.platform.GUI.GUI;
-import com.game.platform.model.Arena;
+import com.game.platform.model.Arena.Arena;
 
 import java.io.IOException;
 

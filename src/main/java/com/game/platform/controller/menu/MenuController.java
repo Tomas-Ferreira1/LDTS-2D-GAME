@@ -1,0 +1,30 @@
+package com.game.platform.controller.menu;
+
+import com.game.platform.Application;
+import com.game.platform.GUI.GUI;
+import com.game.platform.controller.Controller;
+import com.game.platform.model.Menu.Menu;
+
+import java.io.IOException;
+
+public class MenuController  extends Controller<Menu> {
+
+    public MenuController(Menu menu){
+        super(menu);
+    }
+
+    @Override
+    public void step(Application application, GUI.Action action, long time) throws IOException {
+        switch (action) {
+            case UP:
+                getModel().previousEntry();
+                break;
+            case DOWN:
+                getModel().nextEntry();
+                break;
+            case SELECT:
+                if (getModel().isSelectedExit()) application.setState(null);
+                if (getModel().isSelectedStart()) application.setState(new GameState(new LoaderArenaBuilder(1).createArena()));
+        }
+    }
+}
