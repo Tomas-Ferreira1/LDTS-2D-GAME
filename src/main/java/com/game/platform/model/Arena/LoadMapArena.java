@@ -1,6 +1,7 @@
 package com.game.platform.model.Arena;
 
 import com.game.platform.model.elements.enemies.Monster;
+import com.game.platform.model.elements.fixed.Coin;
 import com.game.platform.model.elements.player.Player;
 import com.game.platform.model.elements.fixed.Walls;
 
@@ -59,6 +60,19 @@ public class LoadMapArena extends ArenaFactory {
         }
 
         return walls;
+    }
+
+    @Override
+    protected List<Coin> createCoins() {
+        List<Coin> coins = new ArrayList<>();
+
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);
+            for (int x = 0; x < line.length(); x++)
+                if (line.charAt(x) == 'C') coins.add(new Coin(x, y));
+        }
+
+        return coins;
     }
 
     @Override

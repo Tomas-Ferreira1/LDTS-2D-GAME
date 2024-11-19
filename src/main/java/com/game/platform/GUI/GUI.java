@@ -8,6 +8,8 @@ import java.io.IOException;
 public interface GUI {
     void drawMonster(Position position);
 
+    void drawCoin(Position position);
+
     void drawPlayer(Position position);
 
     void drawWall(Position position);

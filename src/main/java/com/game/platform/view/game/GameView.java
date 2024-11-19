@@ -20,8 +20,8 @@ public class GameView extends View<Arena> {
         drawElements(gui, getModel().getWalls(), new WallView());
         drawElements(gui, getModel().getMonsters(), new MonsterView());
         drawElement(gui, getModel().getPlayer(), new PlayerView());
-
-        gui.drawText(new Position(0, 0), "Energy: " + getModel().getPlayer(), "#FFD700");
+        drawElements(gui, getModel().getCoins(), new CoinView());
+        gui.drawText(new Position(0, 0), "Coins: " + getModel().getPlayer(), "#FFD700");
     }
 
     private <T extends Element> void drawElements(GUI gui, List<T> elements, ElementView<T> viewer) {

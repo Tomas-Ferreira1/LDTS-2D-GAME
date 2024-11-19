@@ -8,7 +8,6 @@ import javax.swing.*;
 public class MonsterView implements ElementView<Monster> {
 
     @Override
-    public void draw(Monster monster, GUI gui) {
-        gui.drawMonster(monster.getPosition());
+    public void draw(Monster monster, GUI gui) {gui.drawMonster(monster.getPosition());
     }
 }

@@ -50,6 +50,9 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
+    public void drawCoin(Position position) { drawCharacter(position.getX(), position.getY(), 'C', "#FFD700");}
+
+    @Override
     public void drawPlayer(Position position) {
         drawCharacter(position.getX(), position.getY(), 'H', "#FFD700");
     }
