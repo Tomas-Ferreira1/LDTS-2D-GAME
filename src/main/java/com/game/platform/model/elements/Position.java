@@ -1,6 +1,4 @@
-package com.game.platform.model;
-
-import java.util.Objects;
+package com.game.platform.model.elements;
 
 public class Position {
 

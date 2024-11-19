@@ -1,7 +1,5 @@
 package com.game.platform.model.elements;
 
-import com.game.platform.model.Position;
-
 public class Element {
 
     private Position position;
