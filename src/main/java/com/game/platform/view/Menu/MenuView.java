@@ -1,8 +1,9 @@
-package com.game.platform.view;
+package com.game.platform.view.Menu;
 
 import com.game.platform.GUI.GUI;
 import com.game.platform.model.Menu.Menu;
 import com.game.platform.model.elements.Position;
+import com.game.platform.view.View;
 
 public class MenuView extends View<Menu> {
 
