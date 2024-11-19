@@ -1,9 +1,9 @@
 package com.game.platform.model.Arena;
 
 import com.game.platform.model.Position;
-import com.game.platform.model.elements.Monster;
+import com.game.platform.model.elements.enemies.Monster;
 import com.game.platform.model.elements.Player;
-import com.game.platform.model.elements.Walls;
+import com.game.platform.model.elements.fixed.Walls;
 import java.util.List;
 
 public class Arena {
