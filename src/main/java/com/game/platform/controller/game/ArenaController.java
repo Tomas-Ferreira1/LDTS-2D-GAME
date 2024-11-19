@@ -11,10 +11,12 @@ import java.io.IOException;
 public class ArenaController extends GameController{
 
     private final PlayerController playerController;
+    private final MonsterController monsterController;
 
     public ArenaController(Arena arena){
         super(arena);
         this.playerController = new PlayerController(arena);
+        this.monsterController = new MonsterController(arena);
     }
 
     @Override
@@ -22,6 +24,7 @@ public class ArenaController extends GameController{
         if(action == GUI.Action.QUIT){application.setState(new MenuState(new Menu()));}
         else{
             playerController.step(application, action, time);
+            monsterController.step(application, action, time);
         }
     }
 }
