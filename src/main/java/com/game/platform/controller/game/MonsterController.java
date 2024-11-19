@@ -20,7 +20,7 @@ public class MonsterController extends GameController{
 
     @Override
     public void step(Application application, GUI.Action action, long time) throws IOException {
-        if(time - lastMovement > 100){
+        if(time - lastMovement > 500){
             for(Monster monster : getModel().getMonsters()){
                 Position newPosition = getRandomPosition(monster.getPosition());
                 moveMonster(monster,newPosition);
