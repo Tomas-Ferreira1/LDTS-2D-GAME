@@ -3,10 +3,11 @@ package com.game.platform.states;
 import com.game.platform.Application;
 import com.game.platform.GUI.GUI;
 import com.game.platform.controller.Controller;
+import com.game.platform.view.View;
 
 import java.io.IOException;
 
-public class State<T> {
+public abstract class State<T> {
      private T model;
      private Controller<T> controller;
      private View<T> view;
@@ -28,6 +29,6 @@ public class State<T> {
     public void step(Application application, GUI gui, long time) throws IOException {
         GUI.Action action = gui.getAction();
         controller.step(application, action, time);
-        viewer.draw(gui);
+        view.draw(gui);
     }
 }

@@ -13,11 +13,11 @@ import java.util.List;
 
 public class LoadMapArena extends ArenaFactory {
 
-    private final int level;
+    private final int map;
     private final List<String> lines;
 
-    public LoadMapArena(int level) throws IOException {
-        this.level = level;
+    public LoadMapArena(int map) throws IOException {
+        this.map = map;
 
         URL resource = LoadMapArena.class.getResource("Maps/map1.txt");
         assert resource != null;

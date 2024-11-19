@@ -3,7 +3,9 @@ package com.game.platform.controller.menu;
 import com.game.platform.Application;
 import com.game.platform.GUI.GUI;
 import com.game.platform.controller.Controller;
+import com.game.platform.model.Arena.LoadMapArena;
 import com.game.platform.model.Menu.Menu;
+import com.game.platform.states.GameState;
 
 import java.io.IOException;
 
@@ -24,7 +26,7 @@ public class MenuController  extends Controller<Menu> {
                 break;
             case SELECT:
                 if (getModel().isSelectedExit()) application.setState(null);
-                if (getModel().isSelectedStart()) application.setState(new GameState(new LoaderArenaBuilder(1).createArena()));
+                if (getModel().isSelectedStart()) application.setState(new GameState(new LoadMapArena(1).criarArena()));
         }
     }
 }
