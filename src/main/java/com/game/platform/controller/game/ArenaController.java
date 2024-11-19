@@ -24,6 +24,7 @@ public class ArenaController extends GameController{
         if(action == GUI.Action.QUIT){application.setState(new MenuState(new Menu()));}
         else{
             playerController.step(application, action, time);
+
         }
     }
 }
