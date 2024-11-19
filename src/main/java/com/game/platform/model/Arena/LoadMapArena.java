@@ -1,0 +1,86 @@
+package com.game.platform.model.Arena;
+
+import com.game.platform.model.elements.enemies.Monster;
+import com.game.platform.model.elements.player.Player;
+import com.game.platform.model.elements.fixed.Walls;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
+
+public class LoadMapArena extends ArenaFactory {
+
+    private final int level;
+    private final List<String> lines;
+
+    public LoadMapArena(int level) throws IOException {
+        this.level = level;
+
+        URL resource = LoadMapArena.class.getResource("Maps/map1.txt");
+        assert resource != null;
+        BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
+
+        lines = readLines(br);
+    }
+
+    private List<String> readLines(BufferedReader br) throws IOException {
+        List<String> lines = new ArrayList<>();
+        for (String line; (line = br.readLine()) != null; )
+            lines.add(line);
+        return lines;
+    }
+
+    @Override
+    protected int getWidth() {
+        int width = 0;
+        for (String line : lines)
+            width = Math.max(width, line.length());
+        return width;
+    }
+
+    @Override
+    protected int getHeight() {
+        return lines.size();
+    }
+
+    @Override
+    protected List<Walls> createWalls() {
+
+        List<Walls> walls = new ArrayList<>();
+
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);
+            for (int x = 0; x < line.length(); x++)
+                if (line.charAt(x) == '-') walls.add(new Walls(x, y));
+        }
+
+        return walls;
+    }
+
+    @Override
+    protected List<Monster> createMonsters() {
+
+        List<Monster> monsters = new ArrayList<>();
+
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);
+            for (int x = 0; x < line.length(); x++)
+                if (line.charAt(x) == 'M') monsters.add(new Monster(x, y));
+        }
+
+        return monsters;
+    }
+
+    @Override
+    protected Player createPlayer() {
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);
+            for (int x = 0; x < line.length(); x++)
+                if (line.charAt(x) == 'H') return new Player(x, y);
+        }
+        return null;
+    }
+}
