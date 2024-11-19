@@ -1,0 +1,35 @@
+package com.game.platform.controller.game;
+
+import com.game.platform.Application;
+import com.game.platform.GUI.GUI;
+import com.game.platform.model.Arena.Arena;
+import com.game.platform.model.elements.Position;
+
+import java.io.IOException;
+
+public class PlayerController extends GameController{
+
+    public PlayerController(Arena arena) {super(arena);}
+
+    @Override
+    public void step(Application application, GUI.Action action, long time) throws IOException {
+        if (action == GUI.Action.UP) movePlayerUp();
+        if (action == GUI.Action.RIGHT) movePlayerRight();
+        if (action == GUI.Action.DOWN) movePlayerDown();
+        if (action == GUI.Action.LEFT) movePLayerLeft();
+    }
+
+    private void movePlayer(Position position) {
+        if (getModel().isEmpty(position)) {
+            getModel().getPlayer().setPosition(position);
+        }
+    }
+
+    private void movePLayerLeft() { movePlayer(getModel().getPlayer().getPosition().goLeft());}
+
+    private void movePlayerDown() { movePlayer(getModel().getPlayer().getPosition().goDown());}
+
+    private void movePlayerUp() { movePlayer(getModel().getPlayer().getPosition().goUp());}
+
+    private void movePlayerRight() { movePlayer(getModel().getPlayer().getPosition().goRight());}
+}
