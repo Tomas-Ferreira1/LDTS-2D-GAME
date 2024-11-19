@@ -1,9 +1,10 @@
+/*
 package com.game.platform.controller;
 
-import com.game.platform.model.Arena;
-import com.game.platform.model.Monster;
-import com.game.platform.model.Player;
-import com.game.platform.model.Walls;
+import com.game.platform.model.elements.Arena;
+import com.game.platform.model.elements.Monster;
+import com.game.platform.model.elements.Player;
+import com.game.platform.model.elements.Walls;
 import com.game.platform.view.GameView;
 import com.googlecode.lanterna.input.KeyStroke;
 
@@ -53,3 +54,4 @@ public class GameController {
         gameView.close();
     }
 }
+*/

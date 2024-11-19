@@ -1,5 +1,6 @@
-package com.game.platform.model;
+package com.game.platform.model.elements;
 
+import com.game.platform.model.Map;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
