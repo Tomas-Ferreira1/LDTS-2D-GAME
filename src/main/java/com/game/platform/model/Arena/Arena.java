@@ -1,0 +1,66 @@
+package com.game.platform.model.Arena;
+
+import com.game.platform.model.Position;
+import com.game.platform.model.elements.Monster;
+import com.game.platform.model.elements.Player;
+import com.game.platform.model.elements.Walls;
+import java.util.List;
+
+public class Arena {
+    private final int width;
+    private final int height;
+
+    private Player player;
+    private List<Monster> monsters;
+    private List<Walls> walls;
+
+    public Arena(int width, int height) {
+        this.width = width;
+        this.height = height;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    public Player getPlayer() {
+        return player;
+    }
+
+    public void setPlayer(Player player) {this.player = player; }
+
+    public List<Monster> getMonsters() {
+        return monsters;
+    }
+
+    public void setMonsters(List<Monster> monsters) {
+        this.monsters = monsters;
+    }
+
+    public List<Walls> getWalls() {
+        return walls;
+    }
+
+    public void setWalls(List<Walls> walls) {
+        this.walls = walls;
+    }
+
+    public boolean isEmpty(Position position) {
+        for (Walls walls : walls)
+            if (walls.getPosition().colision(position))
+                return false;
+        return true;
+    }
+
+    public boolean isMonster(Position position) {
+        for (Monster monster : monsters)
+            if (monster.getPosition().colision(position))
+                return true;
+        return false;
+    }
+
+}
