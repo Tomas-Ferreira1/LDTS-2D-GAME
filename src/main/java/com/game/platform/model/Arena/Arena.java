@@ -2,6 +2,7 @@ package com.game.platform.model.Arena;
 
 import com.game.platform.model.elements.Position;
 import com.game.platform.model.elements.enemies.Monster;
+import com.game.platform.model.elements.fixed.Coin;
 import com.game.platform.model.elements.player.Player;
 import com.game.platform.model.elements.fixed.Walls;
 import java.util.List;
@@ -13,6 +14,7 @@ public class Arena {
     private Player player;
     private List<Monster> monsters;
     private List<Walls> walls;
+    private List<Coin> coins;
 
     public Arena(int width, int height) {
         this.width = width;
@@ -25,9 +27,11 @@ public class Arena {
 
     public int getHeight() {return height;}
 
-    public Player getPlayer() {
-        return player;
-    }
+    public Player getPlayer() {return player;}
+
+    public List<Coin> getCoins() {return coins;}
+
+    public void setCoins(List<Coin> coins){ this.coins = coins;}
 
     public void setPlayer(Player player) {this.player = player; }
 
@@ -57,6 +61,13 @@ public class Arena {
     public boolean isMonster(Position position) {
         for (Monster monster : monsters)
             if (monster.getPosition().colision(position))
+                return true;
+        return false;
+    }
+
+    public boolean isCoin(Position position) {
+        for (Coin coin : coins)
+            if (coin.getPosition().colision(position))
                 return true;
         return false;
     }

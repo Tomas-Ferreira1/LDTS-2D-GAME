@@ -1,6 +1,7 @@
 package com.game.platform.model.Arena;
 
 import com.game.platform.model.elements.enemies.Monster;
+import com.game.platform.model.elements.fixed.Coin;
 import com.game.platform.model.elements.player.Player;
 import com.game.platform.model.elements.fixed.Walls;
 
@@ -14,6 +15,8 @@ public abstract class ArenaFactory {
 
     protected abstract List<Walls> createWalls();
 
+    protected abstract List<Coin> createCoins();
+
     protected abstract List<Monster> createMonsters();
 
     protected abstract Player createPlayer();
@@ -24,6 +27,7 @@ public abstract class ArenaFactory {
         arena.setPlayer(createPlayer());
         arena.setMonsters(createMonsters());
         arena.setWalls(createWalls());
+        arena.setCoins(createCoins());
 
         return arena;
     }
