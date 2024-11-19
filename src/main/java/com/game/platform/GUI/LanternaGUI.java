@@ -15,7 +15,7 @@ public class LanternaGUI implements GUI{
     private int width;
     private int height;
 
-    public LanternaGUI(Screen screen, int width, int height) throws IOException {
+    public LanternaGUI(int width, int height) throws IOException {
         this.width = width;
         this.height = height;
         this.screen = createTerminal();
