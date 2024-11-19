@@ -1,7 +1,7 @@
 package com.game.platform;
 
 import com.game.platform.GUI.LanternaGUI;
-import com.game.platform.view.GameView;
+import com.game.platform.controller.GameController;
 
 import java.io.IOException;
 
