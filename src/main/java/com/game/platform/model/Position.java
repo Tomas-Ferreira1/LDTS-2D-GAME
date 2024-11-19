@@ -1,5 +1,7 @@
 package com.game.platform.model;
 
+import java.util.Objects;
+
 public class Position {
 
     private final int x;
