@@ -1,6 +1,11 @@
 package com.game.platform.controller;
 
-public class Controller<T>{
+import com.game.platform.Application;
+import com.game.platform.GUI.GUI;
+
+import java.io.IOException;
+
+public abstract class Controller<T>{
     private T model;
 
     public Controller(T model) {
@@ -10,4 +15,6 @@ public class Controller<T>{
     public T getModel() {
         return model;
     }
+
+    public abstract void step(Application application, GUI.Action action, long time) throws IOException;
 }
