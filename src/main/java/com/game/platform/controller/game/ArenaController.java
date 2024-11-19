@@ -15,6 +15,7 @@ public class ArenaController extends GameController{
     @Override
     public void step(Application application, GUI.Action action, long time) throws IOException {
         if(action == GUI.Action.QUIT){
+            System.out.println("QUIT");
             return;
         }
     }
