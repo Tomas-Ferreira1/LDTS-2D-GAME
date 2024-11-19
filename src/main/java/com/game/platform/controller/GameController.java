@@ -1,7 +1,7 @@
 /*
 package com.game.platform.controller;
 
-import com.game.platform.model.elements.Arena;
+import com.game.platform.model.Arena.Arena;
 import com.game.platform.model.elements.Monster;
 import com.game.platform.model.elements.Player;
 import com.game.platform.model.elements.Walls;

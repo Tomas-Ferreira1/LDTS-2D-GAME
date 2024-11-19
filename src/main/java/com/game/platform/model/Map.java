@@ -44,7 +44,7 @@ public class Map {
                 for (int col = 0; col < line.length(); col++) {
                     map[row][col] = line.charAt(col);
                     if (line.charAt(col) == 'P') {
-                        player.setPosition(col, row);
+                        player.setPosition(new Position(col, row));
                         map[row][col] = ' ';
                     }
 
