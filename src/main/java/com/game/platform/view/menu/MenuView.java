@@ -5,10 +5,9 @@ import com.game.platform.model.Menu.Menu;
 import com.game.platform.model.elements.Position;
 import com.game.platform.view.View;
 
-public class MenuClass extends View<Menu> {
+public class MenuView extends View<Menu> {
 
-
-    public MenuClass(Menu model) {
+    public MenuView(Menu model) {
         super(model);
     }
 
@@ -18,4 +17,5 @@ public class MenuClass extends View<Menu> {
             gui.drawText(new Position(5, 7 + i), getModel().getEntry(i), getModel().isSelected(i) ? "#FFD700" : "#FFFFFF");
     }
 }
+
 
