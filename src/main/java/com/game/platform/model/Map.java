@@ -1,8 +1,7 @@
 package com.game.platform.model;
 
-import com.googlecode.lanterna.TerminalPosition;
-import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.TextColor;
+import com.game.platform.model.elements.Player;
+import com.game.platform.model.elements.Walls;
 
 import java.io.*;
 import java.util.List;
