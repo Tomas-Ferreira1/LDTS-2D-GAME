@@ -19,7 +19,8 @@ public class LoadMapArena extends ArenaFactory {
     public LoadMapArena(int map) throws IOException {
         this.map = map;
 
-        URL resource = LoadMapArena.class.getResource("Maps/map1.txt");
+        URL resource = LoadMapArena.class.getResource("/Maps/map1.txt");
+        System.out.println(resource);
         assert resource != null;
         BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
 
@@ -79,7 +80,7 @@ public class LoadMapArena extends ArenaFactory {
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'H') return new Player(x, y);
+                if (line.charAt(x) == 'P') return new Player(x, y);
         }
         return null;
     }
