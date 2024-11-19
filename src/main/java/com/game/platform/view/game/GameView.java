@@ -2,14 +2,14 @@ package com.game.platform.view.game;
 
 import com.game.platform.GUI.GUI;
 import com.game.platform.model.Arena.Arena;
+import com.game.platform.model.elements.Element;
+import com.game.platform.model.elements.Position;
+import com.game.platform.model.elements.fixed.Walls;
+import com.game.platform.model.elements.player.Player;
 import com.game.platform.view.View;
-import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.terminal.Terminal;
-import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
-import com.googlecode.lanterna.screen.Screen;
 
 import java.io.IOException;
+import java.util.List;
 
 public class GameView extends View<Arena> {
 
@@ -17,8 +17,22 @@ public class GameView extends View<Arena> {
 
     @Override
     protected void drawElements(GUI gui) {
+        drawElements(gui, getModel().getWalls(), new WallView());
+        drawElements(gui, getModel().getMonsters(), new MonsterView());
+        drawElement(gui, getModel().getPlayer(), new PlayerView());
 
+        gui.drawText(new Position(0, 0), "Energy: " + getModel().getPlayer(), "#FFD700");
     }
 
+    private <T extends Element> void drawElements(GUI gui, List<T> elements, ElementView<T> viewer) {
+        for (T element : elements)
+            drawElement(gui, element, viewer);
+    }
+
+    private <T extends Element> void drawElement(GUI gui, T element, ElementView<T> viewer) {
+        viewer.draw(element, gui);
+    }
 }
+
+
 
