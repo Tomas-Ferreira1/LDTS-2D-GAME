@@ -1,9 +1,19 @@
 package com.game.platform.GUI;
 
 
+import com.game.platform.model.elements.Position;
+
 import java.io.IOException;
 
 public interface GUI {
+    void drawMonster(Position position);
+
+    void drawPlayer(Position position);
+
+    void drawWall(Position position);
+
+    void drawText(Position position, String s, String hashtag);
+
     enum Action {UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT}
 
     Action getAction() throws IOException;

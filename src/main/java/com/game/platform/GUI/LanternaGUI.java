@@ -1,6 +1,9 @@
 package com.game.platform.GUI;
 
+import com.game.platform.model.elements.Position;
 import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.TextColor;
+import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
@@ -34,6 +37,34 @@ public class LanternaGUI implements GUI{
         return screen;
     }
 
+
+    private void drawCharacter(int x, int y, char c, String color) {
+        TextGraphics tg = screen.newTextGraphics();
+        tg.setForegroundColor(TextColor.Factory.fromString(color));
+        tg.putString(x, y + 1, "" + c);
+    }
+
+    @Override
+    public void drawMonster(Position position) {
+        drawCharacter(position.getX(), position.getY(), 'M', "#CC0000");
+    }
+
+    @Override
+    public void drawPlayer(Position position) {
+        drawCharacter(position.getX(), position.getY(), 'H', "#FFD700");
+    }
+
+    @Override
+    public void drawWall(Position position) {
+        drawCharacter(position.getX(), position.getY(), '-', "#3333FF");
+    }
+
+    @Override
+    public void drawText(Position position, String text, String color) {
+        TextGraphics tg = screen.newTextGraphics();
+        tg.setForegroundColor(TextColor.Factory.fromString(color));
+        tg.putString(position.getX(), position.getY(), text);
+    }
 
     @Override
     public Action getAction() throws IOException {
