@@ -1,9 +1,7 @@
 package com.game.platform.view;
 
-import com.game.platform.model.Arena;
-import com.game.platform.model.Player;
+import com.game.platform.model.elements.Arena;
 import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
