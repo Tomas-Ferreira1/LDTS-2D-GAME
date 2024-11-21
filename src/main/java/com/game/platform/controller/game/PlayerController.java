@@ -8,6 +8,7 @@ import com.game.platform.model.elements.fixed.collectable.Coin;
 import com.game.platform.model.elements.player.Player;
 
 import java.io.IOException;
+import java.util.Iterator;
 
 public class PlayerController extends GameController{
 
@@ -26,12 +27,14 @@ public class PlayerController extends GameController{
             if(getModel().isMonster(position)){
                 getModel().getPlayer().decreaseLives();
             }
-            if(getModel().isCoin(position)){
-                for(Coin coins : getModel().getCoins()){
-                    if(coins.getPosition().collision(position)){
-                        coins.collect();
+            if (getModel().isCoin(position)) {
+                Iterator<Coin> iterator = getModel().getCoins().iterator();
+                while (iterator.hasNext()) {
+                    Coin coin = iterator.next();
+                    if (coin.getPosition().collision(position)) {
+                        coin.collect();
                         getModel().plus_number_collected();
-                        getModel().remove_coin();
+                        iterator.remove();
                     }
                 }
             }
