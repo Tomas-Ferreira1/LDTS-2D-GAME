@@ -98,7 +98,4 @@ public class Arena {
         setNumber_collected(getNumber_collected() + 1);
     }
 
-    public void remove_coin() {
-        coins.removeIf(Collectable::isCollected);
-    }
 }
