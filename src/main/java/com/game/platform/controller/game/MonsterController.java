@@ -14,33 +14,39 @@ public class MonsterController extends GameController{
 
     public  MonsterController(Arena arena){
         super(arena);
-
         this.lastMovement = 0;
     }
 
     @Override
     public void step(Application application, GUI.Action action, long time) throws IOException {
-        if(time - lastMovement > 500){
+        if(time - lastMovement > 250){
             for(Monster monster : getModel().getMonsters()){
-                Position newPosition = getRandomPosition(monster.getPosition());
+                Position newPosition = getPosition(monster,monster.getPosition());
                 moveMonster(monster,newPosition);
             }
             lastMovement = time;
         }
     }
 
-    private Position getRandomPosition(Position current){
+    private Position getPosition(Monster monster, Position current){
         Random random = new Random();
-        int x = random.nextInt(3) - 1;
+        int x = 0;
+        if(monster.getSideMovement() == "left"){
+            x = -1;
+        }else{
+            x = 1;
+        }
         return new Position(current.getX() + x, current.getY());
     }
 
     private void moveMonster(Monster monster, Position newPosition){
         if(getModel().isEmpty(newPosition)){
-            if(getModel().getPlayer().getPosition().equals(newPosition)){
-                System.out.println("Player dead");
-            }
             monster.setPosition(newPosition);
+            if(getModel().getPlayer().getPosition().collision(newPosition)){
+                getModel().getPlayer().decreaseLives();
+            }
+        }else{
+            monster.changeSideMovement();
         }
     }
 }
