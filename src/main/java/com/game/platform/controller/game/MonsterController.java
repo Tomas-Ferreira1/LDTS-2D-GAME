@@ -11,29 +11,27 @@ import java.util.Random;
 
 public class MonsterController extends GameController{
     private long lastMovement;
-    private String sideMovement = "left";
 
     public  MonsterController(Arena arena){
         super(arena);
-
         this.lastMovement = 0;
     }
 
     @Override
     public void step(Application application, GUI.Action action, long time) throws IOException {
-        if(time - lastMovement > 100){
+        if(time - lastMovement > 250){
             for(Monster monster : getModel().getMonsters()){
-                Position newPosition = getPosition(monster.getPosition());
+                Position newPosition = getPosition(monster,monster.getPosition());
                 moveMonster(monster,newPosition);
             }
             lastMovement = time;
         }
     }
 
-    private Position getPosition(Position current){
+    private Position getPosition(Monster monster, Position current){
         Random random = new Random();
         int x = 0;
-        if(this.sideMovement == "left"){
+        if(monster.getSideMovement() == "left"){
             x = -1;
         }else{
             x = 1;
@@ -49,16 +47,7 @@ public class MonsterController extends GameController{
                 monster.setPosition(newPosition);
             }
         }else{
-            if(this.sideMovement == "left"){
-                setSide("right");
-            }else{
-                setSide("left");
-            }
+            monster.changeSideMovement();
         }
     }
-
-    private void setSide(String newside){
-        this.sideMovement = newside;
-    }
-
 }
