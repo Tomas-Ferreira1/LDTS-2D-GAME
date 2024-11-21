@@ -31,6 +31,7 @@ public class PlayerController extends GameController{
                     if(coins.getPosition().collision(position)){
                         coins.collect();
                         getModel().plus_number_collected();
+                        getModel().remove_coin();
                     }
                 }
             }
