@@ -45,7 +45,7 @@ public class LanternaGUI implements GUI{
     }
 
     @Override
-    public void drawMonster(Position position) {
+    public void drawEnemy(Position position) {
         drawCharacter(position.getX(), position.getY(), 'M', "#CC0000");
     }
 

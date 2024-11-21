@@ -4,34 +4,34 @@ import com.game.platform.Application;
 import com.game.platform.GUI.GUI;
 import com.game.platform.model.Arena.Arena;
 import com.game.platform.model.elements.Position;
+import com.game.platform.model.elements.enemies.Enemy;
 import com.game.platform.model.elements.enemies.Monster;
 
 import java.io.IOException;
 import java.util.Random;
 
-public class MonsterController extends GameController{
+public class EnemyController extends GameController{
     private long lastMovement;
 
-    public  MonsterController(Arena arena){
+    public EnemyController(Arena arena){
         super(arena);
         this.lastMovement = 0;
     }
-
     @Override
     public void step(Application application, GUI.Action action, long time) throws IOException {
         if(time - lastMovement > 250){
-            for(Monster monster : getModel().getMonsters()){
-                Position newPosition = getPosition(monster,monster.getPosition());
-                moveMonster(monster,newPosition);
+            for(Enemy enemy : getModel().getEnemies()){
+                Position newPosition = getPosition(enemy,enemy.getPosition());
+                moveEnemy(enemy,newPosition);
             }
             lastMovement = time;
         }
     }
 
-    private Position getPosition(Monster monster, Position current){
+    private Position getPosition(Enemy enemy, Position current){
         Random random = new Random();
         int x = 0;
-        if(monster.getSideMovement() == "left"){
+        if(enemy.getSideMovement() == "left"){
             x = -1;
         }else{
             x = 1;
@@ -39,14 +39,14 @@ public class MonsterController extends GameController{
         return new Position(current.getX() + x, current.getY());
     }
 
-    private void moveMonster(Monster monster, Position newPosition){
+    private void moveEnemy(Enemy enemy, Position newPosition){
         if(getModel().isEmpty(newPosition)){
-            monster.setPosition(newPosition);
+            enemy.setPosition(newPosition);
             if(getModel().getPlayer().getPosition().collision(newPosition)){
                 getModel().getPlayer().decreaseLives();
             }
         }else{
-            monster.changeSideMovement();
+            enemy.changeSideMovement();
         }
     }
 }

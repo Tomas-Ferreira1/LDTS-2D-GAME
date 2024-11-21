@@ -1,5 +1,6 @@
 package com.game.platform.model.Arena;
 
+import com.game.platform.model.elements.enemies.Enemy;
 import com.game.platform.model.elements.enemies.Monster;
 import com.game.platform.model.elements.fixed.Coin;
 import com.game.platform.model.elements.player.Player;
@@ -76,17 +77,17 @@ public class LoadMapArena extends ArenaFactory {
     }
 
     @Override
-    protected List<Monster> createMonsters() {
+    protected List<Enemy> createEnemies() {
 
-        List<Monster> monsters = new ArrayList<>();
+        List<Enemy> enemies = new ArrayList<>();
 
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'M') monsters.add(new Monster(x, y));
+                if (line.charAt(x) == 'M') enemies.add(new Monster(x,y));
         }
 
-        return monsters;
+        return enemies;
     }
 
     @Override

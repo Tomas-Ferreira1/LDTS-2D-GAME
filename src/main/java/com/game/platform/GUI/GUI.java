@@ -6,7 +6,7 @@ import com.game.platform.model.elements.Position;
 import java.io.IOException;
 
 public interface GUI {
-    void drawMonster(Position position);
+    void drawEnemy(Position position);
 
     void drawCoin(Position position);
 

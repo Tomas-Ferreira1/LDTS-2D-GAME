@@ -18,7 +18,7 @@ public class GameView extends View<Arena> {
     @Override
     protected void drawElements(GUI gui) {
         drawElements(gui, getModel().getWalls(), new WallView());
-        drawElements(gui, getModel().getMonsters(), new MonsterView());
+        drawElements(gui, getModel().getEnemies(), new EnemyView());
         drawElement(gui, getModel().getPlayer(), new PlayerView());
         drawElements(gui, getModel().getCoins(), new CoinView());
         gui.drawText(new Position(0, 0), "Coins: " + getModel().getPlayer(), "#FFD700");
