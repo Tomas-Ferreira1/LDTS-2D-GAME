@@ -41,10 +41,9 @@ public class MonsterController extends GameController{
 
     private void moveMonster(Monster monster, Position newPosition){
         if(getModel().isEmpty(newPosition)){
-            if(getModel().getPlayer().getPosition().equals(newPosition)){
-                System.out.println("Player dead");
-            }else{
-                monster.setPosition(newPosition);
+            monster.setPosition(newPosition);
+            if(getModel().getPlayer().getPosition().collision(newPosition)){
+                getModel().getPlayer().decreaseLives();
             }
         }else{
             monster.changeSideMovement();

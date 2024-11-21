@@ -32,7 +32,7 @@ public class Position {
         return y;
     }
 
-    public boolean colision(Object o) {
+    public boolean collision(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Position position = (Position) o;

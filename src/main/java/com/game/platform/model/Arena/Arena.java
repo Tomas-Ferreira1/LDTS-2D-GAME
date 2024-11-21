@@ -53,21 +53,21 @@ public class Arena {
 
     public boolean isEmpty(Position position) {
         for (Walls walls : walls)
-            if (walls.getPosition().colision(position))
+            if (walls.getPosition().collision(position))
                 return false;
         return true;
     }
 
     public boolean isMonster(Position position) {
         for (Monster monster : monsters)
-            if (monster.getPosition().colision(position))
+            if (monster.getPosition().collision(position))
                 return true;
         return false;
     }
 
     public boolean isCoin(Position position) {
         for (Coin coin : coins)
-            if (coin.getPosition().colision(position))
+            if (coin.getPosition().collision(position))
                 return true;
         return false;
     }
