@@ -11,6 +11,7 @@ import java.util.Random;
 
 public class MonsterController extends GameController{
     private long lastMovement;
+    private String sideMovement = "left";
 
     public  MonsterController(Arena arena){
         super(arena);
@@ -20,18 +21,23 @@ public class MonsterController extends GameController{
 
     @Override
     public void step(Application application, GUI.Action action, long time) throws IOException {
-        if(time - lastMovement > 500){
+        if(time - lastMovement > 100){
             for(Monster monster : getModel().getMonsters()){
-                Position newPosition = getRandomPosition(monster.getPosition());
+                Position newPosition = getPosition(monster.getPosition());
                 moveMonster(monster,newPosition);
             }
             lastMovement = time;
         }
     }
 
-    private Position getRandomPosition(Position current){
+    private Position getPosition(Position current){
         Random random = new Random();
-        int x = random.nextInt(3) - 1;
+        int x = 0;
+        if(this.sideMovement == "left"){
+            x = -1;
+        }else{
+            x = 1;
+        }
         return new Position(current.getX() + x, current.getY());
     }
 
@@ -39,8 +45,20 @@ public class MonsterController extends GameController{
         if(getModel().isEmpty(newPosition)){
             if(getModel().getPlayer().getPosition().equals(newPosition)){
                 System.out.println("Player dead");
+            }else{
+                monster.setPosition(newPosition);
             }
-            monster.setPosition(newPosition);
+        }else{
+            if(this.sideMovement == "left"){
+                setSide("right");
+            }else{
+                setSide("left");
+            }
         }
     }
+
+    private void setSide(String newside){
+        this.sideMovement = newside;
+    }
+
 }
