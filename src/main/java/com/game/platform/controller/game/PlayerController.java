@@ -21,6 +21,9 @@ public class PlayerController extends GameController{
 
     private void movePlayer(Position position) {
         if (getModel().isEmpty(position)) {
+            if(getModel().isMonster(position)){
+                getModel().getPlayer().decreaseLives();
+            }
             getModel().getPlayer().setPosition(position);
         }
     }
