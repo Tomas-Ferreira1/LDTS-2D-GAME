@@ -4,6 +4,8 @@ import com.game.platform.Application;
 import com.game.platform.GUI.GUI;
 import com.game.platform.model.Arena.Arena;
 import com.game.platform.model.elements.Position;
+import com.game.platform.model.elements.fixed.collectable.Coin;
+import com.game.platform.model.elements.player.Player;
 
 import java.io.IOException;
 
@@ -23,6 +25,14 @@ public class PlayerController extends GameController{
         if (getModel().isEmpty(position)) {
             if(getModel().isMonster(position)){
                 getModel().getPlayer().decreaseLives();
+            }
+            if(getModel().isCoin(position)){
+                for(Coin coins : getModel().getCoins()){
+                    if(coins.getPosition().collision(position)){
+                        coins.collect();
+                        getModel().plus_number_collected();
+                    }
+                }
             }
             getModel().getPlayer().setPosition(position);
         }
