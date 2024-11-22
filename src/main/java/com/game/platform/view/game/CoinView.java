@@ -1,8 +1,7 @@
 package com.game.platform.view.game;
 
 import com.game.platform.GUI.GUI;
-import com.game.platform.model.elements.Element;
-import com.game.platform.model.elements.fixed.Coin;
+import com.game.platform.model.elements.fixed.collectable.Coin;
 
 public class CoinView implements ElementView<Coin> {
     @Override

@@ -4,8 +4,11 @@ import com.game.platform.Application;
 import com.game.platform.GUI.GUI;
 import com.game.platform.model.Arena.Arena;
 import com.game.platform.model.elements.Position;
+import com.game.platform.model.elements.fixed.collectable.Coin;
+import com.game.platform.model.elements.player.Player;
 
 import java.io.IOException;
+import java.util.Iterator;
 
 public class PlayerController extends GameController{
 
@@ -23,6 +26,17 @@ public class PlayerController extends GameController{
         if (getModel().isEmpty(position)) {
             if(getModel().isEnemy(position)){
                 getModel().getPlayer().decreaseLives();
+            }
+            if (getModel().isCoin(position)) {
+                Iterator<Coin> iterator = getModel().getCoins().iterator();
+                while (iterator.hasNext()) {
+                    Coin coin = iterator.next();
+                    if (coin.getPosition().collision(position)) {
+                        coin.collect();
+                        getModel().plus_number_collected();
+                        iterator.remove();
+                    }
+                }
             }
             getModel().getPlayer().setPosition(position);
         }
