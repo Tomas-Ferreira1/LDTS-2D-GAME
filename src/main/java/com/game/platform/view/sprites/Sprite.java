@@ -35,9 +35,9 @@ public class Sprite {
 
     private void drawPixel(TextGraphics graphics, int x, int y, int startX, int startY) {
         int pixelColor = spriteImage.getRGB(x, y);
-        TextColor foregroundColor = createColorFromRGB(pixelColor);
-        graphics.setForegroundColor(foregroundColor);
-        graphics.putString(startX + x, startY + y, " ");
+        TextColor backgroundColor = createColorFromRGB(pixelColor);
+        graphics.setBackgroundColor(backgroundColor);
+        graphics.putString(startX + x, startY + y, " "); // Use espaço em branco com cor de fundo.
     }
 
     private TextColor createColorFromRGB(int pixelColor) {
