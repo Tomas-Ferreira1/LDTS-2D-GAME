@@ -2,6 +2,7 @@ package com.game.platform.GUI;
 
 
 import com.game.platform.model.elements.Position;
+import com.googlecode.lanterna.graphics.TextGraphics;
 
 import java.io.IOException;
 
@@ -25,4 +26,6 @@ public interface GUI {
     void refresh() throws IOException;
 
     void close() throws IOException;
+
+    TextGraphics getTextGraphics();
 }
