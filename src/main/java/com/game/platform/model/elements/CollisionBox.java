@@ -2,8 +2,8 @@ package com.game.platform.model.elements;
 
 public class CollisionBox {
     private Position position;
-    private int width;
-    private int height;
+    private final int width;
+    private final int height;
 
     public CollisionBox(Position position, int width, int height){
         this.position = position;
@@ -20,5 +20,17 @@ public class CollisionBox {
 
     public void setPosition(Position position) {
         this.position = position;
+    }
+
+    public Position getPosition() {
+        return position;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
     }
 }

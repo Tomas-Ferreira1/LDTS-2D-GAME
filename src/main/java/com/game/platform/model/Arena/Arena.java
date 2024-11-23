@@ -1,5 +1,6 @@
 package com.game.platform.model.Arena;
 
+import com.game.platform.model.elements.CollisionBox;
 import com.game.platform.model.elements.Position;
 import com.game.platform.model.elements.enemies.Enemy;
 import com.game.platform.model.elements.enemies.Monster;
@@ -80,9 +81,9 @@ public class Arena {
         return false;
     }
 
-    public boolean isCoin(Position position) {
+    public boolean isCoin(CollisionBox collisionBox) {
         for (Coin coin : coins)
-            if (coin.getPosition().collision(position))
+            if (coin.getCollisionBox().collidesWith(collisionBox))
                 return true;
         return false;
     }
