@@ -14,7 +14,6 @@ public class Sprite {
 
     public Sprite(String spriteFilePath) throws IOException {
         spriteImage = loadSpriteImage(spriteFilePath);
-        /*adjustDimensionstoCollisionBox();*/
     }
 
     private BufferedImage loadSpriteImage(String spriteFilePath) throws IOException {
@@ -40,7 +39,7 @@ public class Sprite {
         int pixelColor = spriteImage.getRGB(x, y);
         TextColor backgroundColor = createColorFromRGB(pixelColor);
         graphics.setBackgroundColor(backgroundColor);
-        graphics.putString(startX + x, startY + y, " "); // Use espaço em branco com cor de fundo.
+        graphics.putString(startX + x, startY + y, " ");
     }
 
     private TextColor createColorFromRGB(int pixelColor) {

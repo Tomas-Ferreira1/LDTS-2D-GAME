@@ -67,16 +67,16 @@ public class Arena {
         this.walls = walls;
     }
 
-    public boolean isEmpty(Position position) {
+    public boolean isEmpty(CollisionBox collisionBox) {
         for (Walls walls : walls)
-            if (walls.getPosition().collision(position))
+            if (walls.getCollisionBox().collidesWith(collisionBox))
                 return false;
         return true;
     }
 
-    public boolean isEnemy(Position position) {
+    public boolean isEnemy(CollisionBox collisionBox) {
         for (Enemy enemy : enemies)
-            if (enemy.getPosition().collision(position))
+            if (enemy.getCollisionBox().collidesWith(collisionBox))
                 return true;
         return false;
     }

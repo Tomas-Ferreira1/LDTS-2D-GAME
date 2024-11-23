@@ -50,14 +50,14 @@ public class LoadMapArena extends ArenaFactory {
     }
 
     @Override
-    protected List<Walls> createWalls() {
+    protected List<Walls> createWalls() throws IOException {
 
         List<Walls> walls = new ArrayList<>();
 
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == '-') walls.add(new Walls(x, y));
+                if (line.charAt(x) == '-') walls.add(new Walls(x, y, 1, 1));
         }
 
         return walls;

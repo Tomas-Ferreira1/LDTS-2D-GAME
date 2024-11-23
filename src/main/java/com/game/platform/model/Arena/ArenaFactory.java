@@ -15,7 +15,7 @@ public abstract class ArenaFactory {
 
     protected abstract int getHeight();
 
-    protected abstract List<Walls> createWalls();
+    protected abstract List<Walls> createWalls() throws IOException;
 
     protected abstract List<Coin> createCoins() throws IOException;
 

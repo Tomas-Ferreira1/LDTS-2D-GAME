@@ -24,8 +24,8 @@ public class PlayerController extends GameController{
     }
 
     private void movePlayer(CollisionBox collisionBox) {
-        if (getModel().isEmpty(collisionBox.getPosition())) {
-            if (getModel().isEnemy(collisionBox.getPosition())) {
+        if (getModel().isEmpty(collisionBox)) {
+            if (getModel().isEnemy(collisionBox)) {
                 getModel().getPlayer().decreaseLives();
             }
             if (getModel().isCoin(collisionBox)) {
