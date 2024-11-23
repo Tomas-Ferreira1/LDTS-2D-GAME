@@ -77,4 +77,12 @@ public class Sprite {
     private boolean isNotTransparent(int rgb) {
         return (rgb >> 24) != 0;
     }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
 }

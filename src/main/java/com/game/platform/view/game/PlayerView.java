@@ -16,7 +16,6 @@ public class PlayerView implements ElementView<Player> {
     @Override
     public void draw(Player player, GUI gui) {
         playerSprite.draw(gui.getTextGraphics(), player.getPosition().getX(), player.getPosition().getY());
-        /*gui.drawPlayer(player.getPosition());*/
     }
 }
 

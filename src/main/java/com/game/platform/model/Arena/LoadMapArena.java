@@ -64,13 +64,13 @@ public class LoadMapArena extends ArenaFactory {
     }
 
     @Override
-    protected List<Coin> createCoins() {
+    protected List<Coin> createCoins() throws IOException {
         List<Coin> coins = new ArrayList<>();
 
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'C') coins.add(new Coin(x, y));
+                if (line.charAt(x) == 'C') coins.add(new Coin(x, y, 6, 8));
         }
 
         return coins;
@@ -91,11 +91,11 @@ public class LoadMapArena extends ArenaFactory {
     }
 
     @Override
-    protected Player createPlayer() {
+    protected Player createPlayer() throws IOException {
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'P') return new Player(x, y);
+                if (line.charAt(x) == 'P') return new Player(x, y, 4, 4);
         }
         return null;
     }

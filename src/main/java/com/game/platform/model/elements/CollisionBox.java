@@ -18,10 +18,6 @@ public class CollisionBox {
                 this.position.getY() + this.height > collisionBox.position.getY();
     }
 
-    public Position getPosition() {
-        return position;
-    }
-
     public void setPosition(Position position) {
         this.position = position;
     }
