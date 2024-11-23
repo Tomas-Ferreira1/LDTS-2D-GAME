@@ -28,7 +28,7 @@ public class ColisionBoxTests {
 
     @Property
     void testGetWidth(@ForAll int width) {
-        int validWidth = Math.abs(width) + 1; // Garantir largura positiva
+        int validWidth = Math.abs(width) + 1;
         CollisionBox box = new CollisionBox(new Position(0, 0), validWidth, 10);
 
         assertEquals(validWidth, box.getWidth());
@@ -36,7 +36,7 @@ public class ColisionBoxTests {
 
     @Property
     void testGetHeight(@ForAll int height) {
-        int validHeight = Math.abs(height) + 1; // Garantir altura positiva
+        int validHeight = Math.abs(height) + 1;
         CollisionBox box = new CollisionBox(new Position(0, 0), 10, validHeight);
 
         assertEquals(validHeight, box.getHeight());
