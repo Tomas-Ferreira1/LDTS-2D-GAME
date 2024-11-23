@@ -15,6 +15,10 @@ public class Player extends Element {
         this.lives--;
     }
 
+    public void increaseLives(){
+        this.lives++;
+    }
+
     public int getLives(){
         return this.lives;
     }
