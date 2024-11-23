@@ -70,7 +70,7 @@ public class LoadMapArena extends ArenaFactory {
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'C') coins.add(new Coin(x, y, 6, 8));
+                if (line.charAt(x) == 'C') coins.add(new Coin(x, y, 4, 4));
         }
 
         return coins;
@@ -95,7 +95,7 @@ public class LoadMapArena extends ArenaFactory {
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'P') return new Player(x, y, 4, 4);
+                if (line.charAt(x) == 'P') return new Player(x, y, 7, 8);
         }
         return null;
     }

@@ -11,7 +11,7 @@ public class CoinView implements ElementView<Coin> {
     private Sprite CoinSprite;
 
     public CoinView() throws IOException {
-        this.CoinSprite = new Sprite("src/main/resources/Sprites/Player/CoinSprite/coin1.png");
+        this.CoinSprite = new Sprite("src/main/resources/Sprites/Coin/coin.png");
     }
 
     @Override

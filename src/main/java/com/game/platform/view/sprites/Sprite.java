@@ -14,7 +14,7 @@ public class Sprite {
 
     public Sprite(String spriteFilePath) throws IOException {
         spriteImage = loadSpriteImage(spriteFilePath);
-        adjustDimensionstoCollisionBox();
+        /*adjustDimensionstoCollisionBox();*/
     }
 
     private BufferedImage loadSpriteImage(String spriteFilePath) throws IOException {
