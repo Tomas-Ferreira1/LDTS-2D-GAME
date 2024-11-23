@@ -16,7 +16,7 @@ public class GameView extends View<Arena> {
     public GameView(Arena arena) {super(arena);}
 
     @Override
-    protected void drawElements(GUI gui) {
+    protected void drawElements(GUI gui) throws IOException {
         drawElements(gui, getModel().getWalls(), new WallView());
         drawElements(gui, getModel().getEnemies(), new EnemyView());
         drawElement(gui, getModel().getPlayer(), new PlayerView());

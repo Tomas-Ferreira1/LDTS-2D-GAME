@@ -1,5 +1,6 @@
 package com.game.platform.model.Arena;
 
+import com.game.platform.model.elements.CollisionBox;
 import com.game.platform.model.elements.Position;
 import com.game.platform.model.elements.enemies.Enemy;
 import com.game.platform.model.elements.enemies.Monster;
@@ -66,23 +67,23 @@ public class Arena {
         this.walls = walls;
     }
 
-    public boolean isEmpty(Position position) {
+    public boolean isEmpty(CollisionBox collisionBox) {
         for (Walls walls : walls)
-            if (walls.getPosition().collision(position))
+            if (walls.getCollisionBox().collidesWith(collisionBox))
                 return false;
         return true;
     }
 
-    public boolean isEnemy(Position position) {
+    public boolean isEnemy(CollisionBox collisionBox) {
         for (Enemy enemy : enemies)
-            if (enemy.getPosition().collision(position))
+            if (enemy.getCollisionBox().collidesWith(collisionBox))
                 return true;
         return false;
     }
 
-    public boolean isCoin(Position position) {
+    public boolean isCoin(CollisionBox collisionBox) {
         for (Coin coin : coins)
-            if (coin.getPosition().collision(position))
+            if (coin.getCollisionBox().collidesWith(collisionBox))
                 return true;
         return false;
     }

@@ -3,6 +3,7 @@ package com.game.platform.controller.game;
 import com.game.platform.Application;
 import com.game.platform.GUI.GUI;
 import com.game.platform.model.Arena.Arena;
+import com.game.platform.model.elements.CollisionBox;
 import com.game.platform.model.elements.Position;
 import com.game.platform.model.elements.fixed.collectable.Coin;
 import com.game.platform.model.elements.player.Player;
@@ -19,34 +20,51 @@ public class PlayerController extends GameController{
         if (action == GUI.Action.UP) movePlayerUp();
         if (action == GUI.Action.RIGHT) movePlayerRight();
         if (action == GUI.Action.DOWN) movePlayerDown();
-        if (action == GUI.Action.LEFT) movePLayerLeft();
+        if (action == GUI.Action.LEFT) movePlayerLeft();
     }
 
-    private void movePlayer(Position position) {
-        if (getModel().isEmpty(position)) {
-            if(getModel().isEnemy(position)){
+    private void movePlayer(CollisionBox collisionBox) {
+        if (getModel().isEmpty(collisionBox)) {
+            if (getModel().isEnemy(collisionBox)) {
                 getModel().getPlayer().decreaseLives();
             }
-            if (getModel().isCoin(position)) {
+            if (getModel().isCoin(collisionBox)) {
                 Iterator<Coin> iterator = getModel().getCoins().iterator();
                 while (iterator.hasNext()) {
                     Coin coin = iterator.next();
-                    if (coin.getPosition().collision(position)) {
+                    if (coin.getCollisionBox().collidesWith(collisionBox)) {
                         coin.collect();
                         getModel().plus_number_collected();
                         iterator.remove();
                     }
                 }
             }
-            getModel().getPlayer().setPosition(position);
+            getModel().getPlayer().setPosition(collisionBox.getPosition());
         }
     }
 
-    private void movePLayerLeft() { movePlayer(getModel().getPlayer().getPosition().goLeft());}
+    private void movePlayerLeft() {
+        Position newPos = getModel().getPlayer().getPosition().goLeft();
+        CollisionBox newCollisionBox = new CollisionBox(newPos, getModel().getPlayer().getCollisionBox().getWidth(), getModel().getPlayer().getCollisionBox().getHeight());
+        movePlayer(newCollisionBox);
+    }
 
-    private void movePlayerDown() { movePlayer(getModel().getPlayer().getPosition().goDown());}
+    private void movePlayerDown() {
+        Position newPos = getModel().getPlayer().getPosition().goDown();
+        CollisionBox newCollisionBox = new CollisionBox(newPos, getModel().getPlayer().getCollisionBox().getWidth(), getModel().getPlayer().getCollisionBox().getHeight());
+        movePlayer(newCollisionBox);
+    }
 
-    private void movePlayerUp() { movePlayer(getModel().getPlayer().getPosition().goUp());}
+    private void movePlayerUp() {
+        Position newPos = getModel().getPlayer().getPosition().goUp();
+        CollisionBox newCollisionBox = new CollisionBox(newPos, getModel().getPlayer().getCollisionBox().getWidth(), getModel().getPlayer().getCollisionBox().getHeight());
+        movePlayer(newCollisionBox);
+    }
 
-    private void movePlayerRight() { movePlayer(getModel().getPlayer().getPosition().goRight());}
+    private void movePlayerRight() {
+        Position newPos = getModel().getPlayer().getPosition().goRight();
+        CollisionBox newCollisionBox = new CollisionBox(newPos, getModel().getPlayer().getCollisionBox().getWidth(), getModel().getPlayer().getCollisionBox().getHeight());
+        movePlayer(newCollisionBox);
+    }
+
 }
