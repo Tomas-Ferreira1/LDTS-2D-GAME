@@ -13,7 +13,7 @@ public class Element {
         this.collisionBox = new CollisionBox(this.position,1,1);
     }
 
-    public Element(int x, int y, int width, int height) throws IOException {
+    public Element(int x, int y, int width, int height) {
         this.position =  new Position(x,y);
         this.collisionBox = new CollisionBox(this.position,width,height);
     }
@@ -23,10 +23,6 @@ public class Element {
     public void setPosition(Position position) {
         this.position = position;
         collisionBox.setPosition(position);
-    }
-
-    public boolean checkCollision(CollisionBox collisionBox){
-        return this.collisionBox.collidesWith(collisionBox);
     }
 
     public CollisionBox getCollisionBox() {
