@@ -11,7 +11,7 @@ public class CollisionBox {
         this.height = height;
     }
 
-    private boolean collidesWith(CollisionBox collisionBox){
+    public boolean collidesWith(CollisionBox collisionBox){
         return this.position.getX() < collisionBox.position.getX() + collisionBox.width &&
                 this.position.getX() + this.width > collisionBox.position.getX() &&
                 this.position.getY() < collisionBox.position.getY() + collisionBox.height &&
