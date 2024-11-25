@@ -72,7 +72,7 @@ Esta estrutura modular permite que cada componente seja desenvolvido e testado d
 - **Explicação:** Em vez de herdar de uma classe base genérica, `Element` compõe-se de diferentes objetos, tornando-a mais flexível e reutilizável.
 
 #### **Strategy Pattern (Padrão de Estratégia)**
-- **Localização:** Embora não explícito, a separação entre `PlayerController` e `EnemyController` indica que diferentes estratégias podem ser usadas para gerir jogadores e inimigos.
+- **Localização:** A separação entre `PlayerController` e `EnemyController` indica que diferentes estratégias podem ser usadas para gerir jogadores e inimigos.
 - **Explicação:** Permite implementar diferentes lógicas de controlo sem afetar o restante do código.
 
 ---
