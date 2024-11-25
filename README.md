@@ -7,9 +7,7 @@ Este projeto consiste no desenvolvimento de um jogo de plataforma 2D, em **JAVA*
 
 ---
 
-## 2. Desenvolvimento 
-
-Nesta secção, detalhamos as funcionalidades implementadas...
+## 2. Desenvolvimento
 
 ### 2.1 Funcionalidades ###
 
@@ -53,7 +51,7 @@ A camada **Model** é responsável por gerir os dados e a lógica do jogo. Nela,
 
 A camada **View** tem como objetivo preparar os elementos do **Model** para serem exibidos na interface gráfica. As classes, como `GameView`, `PlayerView`, `WallView` e `CoinView`, são responsáveis por decidir como é que os elementos serão apresentados no ecrã.
 
-Por fim, a camada **Controller** gere as interações do utilizador e coordena a comunicação entre o **Model** e a **View**. Exemplos incluem GameController, PlayerController e EnemyController, que processam as entradas do jogador e controlam o comportamento geral do jogo, como os movimentos.  
+Por fim, a camada **Controller** gere as interações do utilizador e coordena a comunicação entre o **Model** e a **View**. Exemplos incluem `GameController`, `PlayerController` e `EnemyController`, que processam as entradas do jogador e controlam o comportamento geral do jogo, como os movimentos.  
 
 Esta estrutura modular permite que cada componente seja desenvolvido e testado de forma independente, garantindo maior flexibilidade e facilidade para futuras expansões.
 
@@ -101,7 +99,6 @@ Esta estrutura modular permite que cada componente seja desenvolvido e testado d
 
 ### **UML**
 ![uml.png](uml.png)
-
 
 ---
 
