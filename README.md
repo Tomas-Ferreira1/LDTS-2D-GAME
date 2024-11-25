@@ -34,10 +34,10 @@ As funcionalidades planeadas, como animações, física e níveis dinâmicos, vi
 ### **2.2 Mockups** ###
 
 ##### Estado atual do jogo #####
-![img.png](img.png)
+![img.png](README_IMG/img.png)
 
 ##### Mockup Planeado para o Jogo #####
-![img_1.png](img_1.png)
+![img_1.png](README_IMG/img_1.png)
 
 Os mockups apresentados são uma representação atual do estado do jogo e da visão desejada para o seu desenvolvimento futuro. Estas imagens servem como esboços meramente ilustrativos.
 
@@ -98,7 +98,7 @@ Esta estrutura modular permite que cada componente seja desenvolvido e testado d
 ---
 
 ### **UML**
-![uml.png](uml.png)
+![uml.png](README_IMG/uml.png)
 
 ---
 
