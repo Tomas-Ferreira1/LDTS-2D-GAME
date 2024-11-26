@@ -3,8 +3,9 @@ package com.game.platform.model.Arena;
 import com.game.platform.model.elements.enemies.Enemy;
 import com.game.platform.model.elements.enemies.Monster;
 import com.game.platform.model.elements.fixed.collectable.Coin;
+import com.game.platform.model.elements.fixed.walls.Floor;
 import com.game.platform.model.elements.player.Player;
-import com.game.platform.model.elements.fixed.Walls;
+import com.game.platform.model.elements.fixed.walls.Walls;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -57,7 +58,7 @@ public class LoadMapArena extends ArenaFactory {
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == '-') walls.add(new Walls(x, y, 1, 1));
+                if (line.charAt(x) == '-') walls.add(new Floor(x, y, 1, 1));
         }
 
         return walls;

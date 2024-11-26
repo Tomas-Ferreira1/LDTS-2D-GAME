@@ -1,13 +1,10 @@
 package com.game.platform.model.Arena;
 
 import com.game.platform.model.elements.CollisionBox;
-import com.game.platform.model.elements.Position;
 import com.game.platform.model.elements.enemies.Enemy;
-import com.game.platform.model.elements.enemies.Monster;
 import com.game.platform.model.elements.fixed.collectable.Coin;
-import com.game.platform.model.elements.fixed.collectable.Collectable;
 import com.game.platform.model.elements.player.Player;
-import com.game.platform.model.elements.fixed.Walls;
+import com.game.platform.model.elements.fixed.walls.Walls;
 import java.util.List;
 
 public class Arena {

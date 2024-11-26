@@ -1,10 +1,9 @@
 package com.game.platform.model.Arena;
 
 import com.game.platform.model.elements.enemies.Enemy;
-import com.game.platform.model.elements.enemies.Monster;
 import com.game.platform.model.elements.fixed.collectable.Coin;
 import com.game.platform.model.elements.player.Player;
-import com.game.platform.model.elements.fixed.Walls;
+import com.game.platform.model.elements.fixed.walls.Walls;
 
 import java.io.IOException;
 import java.util.List;
