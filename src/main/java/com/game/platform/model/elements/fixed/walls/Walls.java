@@ -9,4 +9,6 @@ public abstract class Walls extends Fixed {
     public Walls(int x, int y) throws IOException {super(x, y);}
 
     public Walls(int x, int y, int width, int height) throws IOException {super(x, y, width, height);}
+
+    public abstract String getSpritePath();
 }

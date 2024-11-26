@@ -14,6 +14,6 @@ public class Floor extends Walls{
 
     @Override
     public String getSpritePath() {
-        return "src/main/resources/Sprites/Walls/floor.png";
+        return "src/main/resources/Sprites/Walls/Wall.png";
     }
 }
