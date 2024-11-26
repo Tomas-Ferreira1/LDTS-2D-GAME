@@ -4,8 +4,6 @@ import com.game.platform.GUI.GUI;
 import com.game.platform.model.Arena.Arena;
 import com.game.platform.model.elements.Element;
 import com.game.platform.model.elements.Position;
-import com.game.platform.model.elements.fixed.Walls;
-import com.game.platform.model.elements.player.Player;
 import com.game.platform.view.View;
 
 import java.io.IOException;
@@ -25,12 +23,12 @@ public class GameView extends View<Arena> {
         gui.drawText(new Position(142, 0), "LIVES: " + getModel().getPlayer().getLives(), "#FFD700");
     }
 
-    private <T extends Element> void drawElements(GUI gui, List<T> elements, ElementView<T> viewer) {
+    private <T extends Element> void drawElements(GUI gui, List<T> elements, ElementView<T> viewer) throws IOException {
         for (T element : elements)
             drawElement(gui, element, viewer);
     }
 
-    private <T extends Element> void drawElement(GUI gui, T element, ElementView<T> viewer) {
+    private <T extends Element> void drawElement(GUI gui, T element, ElementView<T> viewer) throws IOException {
         viewer.draw(element, gui);
     }
 }
