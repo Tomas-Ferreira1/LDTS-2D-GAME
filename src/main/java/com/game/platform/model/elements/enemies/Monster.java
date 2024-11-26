@@ -10,6 +10,6 @@ public class Monster extends Enemy {
 
     @Override
     public String getSpritePath() {
-        return "src/main/resources/Sprites/Enemies/Monster.png";
+        return "src/main/resources/Sprites/Enemies/monster.png";
     }
 }

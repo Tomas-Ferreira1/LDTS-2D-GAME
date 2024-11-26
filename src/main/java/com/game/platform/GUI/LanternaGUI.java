@@ -24,6 +24,12 @@ public class LanternaGUI implements GUI{
         this.screen = createTerminal();
     }
 
+    private void setBackgroundColor(String color) {
+        TextGraphics tg = screen.newTextGraphics();
+        tg.setBackgroundColor(TextColor.Factory.fromString(color));
+        tg.fill(' ');
+    }
+
     private Screen createTerminal() throws IOException {
         TerminalSize terminalSize = new TerminalSize(150, 40);
         DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory().setInitialTerminalSize(terminalSize);
@@ -33,6 +39,8 @@ public class LanternaGUI implements GUI{
         screen.setCursorPosition(null);
         screen.startScreen();
         screen.doResizeIfNecessary();
+
+        setBackgroundColor("#87CEEB");
 
         return screen;
     }
@@ -90,6 +98,7 @@ public class LanternaGUI implements GUI{
     @Override
     public void clear() {
         screen.clear();
+        setBackgroundColor("#87CEEB");
     }
 
     @Override
