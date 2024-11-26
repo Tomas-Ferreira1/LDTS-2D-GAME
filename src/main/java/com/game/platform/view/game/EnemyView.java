@@ -12,7 +12,7 @@ public class EnemyView implements ElementView<Enemy> {
     private Sprite EnemySprite;
 
     public EnemyView() throws IOException {
-        this.EnemySprite = new Sprite("src/main/resources/Sprites/Enemies/Monster.png");
+        this.EnemySprite = new Sprite("src/main/resources/Sprites/Enemies/monstro.png");
     }
 
     @Override

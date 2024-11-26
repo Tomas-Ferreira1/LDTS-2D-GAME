@@ -10,7 +10,7 @@ public class PlayerView implements ElementView<Player> {
     private Sprite playerSprite;
 
     public PlayerView() throws IOException {
-        this.playerSprite = new Sprite("src/main/resources/Sprites/Player/player.png");
+        this.playerSprite = new Sprite("src/main/resources/Sprites/Player/hero.png");
     }
 
     @Override
