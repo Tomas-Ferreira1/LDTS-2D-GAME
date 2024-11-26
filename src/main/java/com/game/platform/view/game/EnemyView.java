@@ -10,9 +10,14 @@ import java.util.Map;
 
 public class EnemyView implements ElementView<Enemy> {
 
+    private final Map<String, Sprite> spriteCache = new HashMap<>();
+
     private Sprite getEnemySprite(Enemy enemy) throws IOException {
         String spritePath = enemy.getSpritePath();
-        return new Sprite(spritePath);
+        if(!spriteCache.containsKey(spritePath)){
+            spriteCache.put(spritePath,new Sprite(spritePath));
+        }
+        return spriteCache.get(spritePath);
     }
 
     @Override

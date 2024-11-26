@@ -19,4 +19,6 @@ public abstract class Collectable extends Fixed {
     public void collect() {
         this.collected = true;
     }
+
+    public abstract String getSpritePath();
 }

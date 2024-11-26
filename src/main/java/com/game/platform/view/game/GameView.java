@@ -15,10 +15,10 @@ public class GameView extends View<Arena> {
 
     @Override
     protected void drawElements(GUI gui) throws IOException {
-        drawElements(gui, getModel().getWalls(), new WallView());
+        drawElements(gui, getModel().getWalls(), new WallsView());
         drawElements(gui, getModel().getEnemies(), new EnemyView());
         drawElement(gui, getModel().getPlayer(), new PlayerView());
-        drawElements(gui, getModel().getCoins(), new CoinView());
+        drawElements(gui, getModel().getCollectables(), new CollectableView());
         gui.drawText(new Position(0, 0), "COINS: " + getModel().getNumber_collected(), "#FFD700");
         gui.drawText(new Position(142, 0), "LIVES: " + getModel().getPlayer().getLives(), "#FFD700");
     }
