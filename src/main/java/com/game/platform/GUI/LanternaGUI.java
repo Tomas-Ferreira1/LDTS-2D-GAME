@@ -31,7 +31,7 @@ public class LanternaGUI implements GUI{
     }
 
     private Screen createTerminal() throws IOException {
-        TerminalSize terminalSize = new TerminalSize(150, 40);
+        TerminalSize terminalSize = new TerminalSize(175, 50);
         DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory().setInitialTerminalSize(terminalSize);
         Terminal terminal = terminalFactory.createTerminal();
 

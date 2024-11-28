@@ -100,7 +100,7 @@ public class LoadMapArena extends ArenaFactory {
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'P') return new Player(x, y, 9, 10);
+                if (line.charAt(x) == 'P') return new Player(x, y, 10, 10);
         }
         return null;
     }
