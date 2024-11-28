@@ -20,7 +20,7 @@ public abstract class ArenaFactory {
 
     protected abstract List<Collectable> createCollectables() throws IOException;
 
-    protected abstract List<Enemy> createEnemies();
+    protected abstract List<Enemy> createEnemies() throws IOException;
 
     protected abstract Player createPlayer() throws IOException;
 
