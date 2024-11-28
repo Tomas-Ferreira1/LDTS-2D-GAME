@@ -2,10 +2,14 @@ package com.game.platform.model.elements.enemies;
 
 import com.game.platform.model.elements.Element;
 
+import java.io.IOException;
+
 public abstract class Enemy extends Element {
     private String sideMovement;
 
     public Enemy(int x, int y){super(x, y);}
+
+    public Enemy(int x, int y, int width, int height) throws IOException {super(x, y, width, height);}
 
     public String getSideMovement() {
         return sideMovement;

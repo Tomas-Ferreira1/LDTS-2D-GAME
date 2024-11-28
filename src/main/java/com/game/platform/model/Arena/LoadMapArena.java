@@ -82,14 +82,14 @@ public class LoadMapArena extends ArenaFactory {
     }
 
     @Override
-    protected List<Enemy> createEnemies() {
+    protected List<Enemy> createEnemies() throws IOException {
 
         List<Enemy> enemies = new ArrayList<>();
 
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'M') enemies.add(new Monster(x,y));
+                if (line.charAt(x) == 'M') enemies.add(new Monster(x,y, 12, 10));
         }
 
         return enemies;
