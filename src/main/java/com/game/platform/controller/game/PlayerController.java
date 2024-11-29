@@ -6,6 +6,7 @@ import com.game.platform.model.Arena.Arena;
 import com.game.platform.model.elements.CollisionBox;
 import com.game.platform.model.elements.Position;
 import com.game.platform.model.elements.fixed.collectable.Coin;
+import com.game.platform.model.elements.fixed.collectable.Collectable;
 import com.game.platform.model.elements.player.Player;
 
 import java.io.IOException;
@@ -28,12 +29,12 @@ public class PlayerController extends GameController{
             if (getModel().isEnemy(collisionBox)) {
                 getModel().getPlayer().decreaseLives();
             }
-            if (getModel().isCoin(collisionBox)) {
-                Iterator<Coin> iterator = getModel().getCoins().iterator();
+            if (getModel().isCollectable(collisionBox)) {
+                Iterator<Collectable> iterator = getModel().getCollectables().iterator();
                 while (iterator.hasNext()) {
-                    Coin coin = iterator.next();
-                    if (coin.getCollisionBox().collidesWith(collisionBox)) {
-                        coin.collect();
+                    Collectable collectable = iterator.next();
+                    if (collectable.getCollisionBox().collidesWith(collisionBox)) {
+                        collectable.collect();
                         getModel().plus_number_collected();
                         iterator.remove();
                     }

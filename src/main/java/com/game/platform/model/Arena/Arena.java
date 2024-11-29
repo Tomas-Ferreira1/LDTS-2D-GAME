@@ -1,13 +1,12 @@
 package com.game.platform.model.Arena;
 
 import com.game.platform.model.elements.CollisionBox;
-import com.game.platform.model.elements.Position;
 import com.game.platform.model.elements.enemies.Enemy;
-import com.game.platform.model.elements.enemies.Monster;
+import com.game.platform.model.elements.fixed.Fixed;
 import com.game.platform.model.elements.fixed.collectable.Coin;
 import com.game.platform.model.elements.fixed.collectable.Collectable;
 import com.game.platform.model.elements.player.Player;
-import com.game.platform.model.elements.fixed.Walls;
+import com.game.platform.model.elements.fixed.walls.Walls;
 import java.util.List;
 
 public class Arena {
@@ -19,7 +18,7 @@ public class Arena {
     private Player player;
     private List<Enemy> enemies;
     private List<Walls> walls;
-    private List<Coin> coins;
+    private List<Collectable> collectables;
 
     public Arena(int width, int height) {
         this.width = width;
@@ -38,12 +37,12 @@ public class Arena {
         return player;
     }
 
-    public List<Coin> getCoins() {
-        return coins;
+    public List<Collectable> getCollectables() {
+        return collectables;
     }
 
-    public void setCoins(List<Coin> coins) {
-        this.coins = coins;
+    public void setCollectables(List<Collectable> collectables) {
+        this.collectables = collectables;
     }
 
 
@@ -81,9 +80,9 @@ public class Arena {
         return false;
     }
 
-    public boolean isCoin(CollisionBox collisionBox) {
-        for (Coin coin : coins)
-            if (coin.getCollisionBox().collidesWith(collisionBox))
+    public boolean isCollectable(CollisionBox collisionBox) {
+        for (Collectable collectable : collectables)
+            if (collectable.getCollisionBox().collidesWith(collisionBox))
                 return true;
         return false;
     }

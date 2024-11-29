@@ -3,8 +3,11 @@ package com.game.platform.model.Arena;
 import com.game.platform.model.elements.enemies.Enemy;
 import com.game.platform.model.elements.enemies.Monster;
 import com.game.platform.model.elements.fixed.collectable.Coin;
+import com.game.platform.model.elements.fixed.collectable.Collectable;
+import com.game.platform.model.elements.fixed.walls.Floor;
+import com.game.platform.model.elements.fixed.walls.Grass;
 import com.game.platform.model.elements.player.Player;
-import com.game.platform.model.elements.fixed.Walls;
+import com.game.platform.model.elements.fixed.walls.Walls;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -56,24 +59,26 @@ public class LoadMapArena extends ArenaFactory {
 
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
-            for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == '-') walls.add(new Walls(x, y, 1, 1));
+            for (int x = 0; x < line.length(); x++) {
+                if (line.charAt(x) == '-') walls.add(new Floor(x, y, 1, 1));
+                if (line.charAt(x) == '_') walls.add(new Grass(x, y, 1, 1));
+            }
         }
 
         return walls;
     }
 
     @Override
-    protected List<Coin> createCoins() throws IOException {
-        List<Coin> coins = new ArrayList<>();
+    protected List<Collectable> createCollectables() throws IOException {
+        List<Collectable> collectables = new ArrayList<>();
 
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'C') coins.add(new Coin(x, y, 4, 4));
+                if (line.charAt(x) == 'C') collectables.add(new Coin(x, y, 4, 4));
         }
 
-        return coins;
+        return collectables;
     }
 
     @Override
@@ -95,7 +100,7 @@ public class LoadMapArena extends ArenaFactory {
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'P') return new Player(x, y, 7, 8);
+                if (line.charAt(x) == 'P') return new Player(x, y, 9, 10);
         }
         return null;
     }

@@ -7,4 +7,9 @@ public class Monster extends Enemy {
         super(x, y);
         setSideMovementLeft();
     }
+
+    @Override
+    public String getSpritePath() {
+        return "src/main/resources/Sprites/Enemies/monster.png";
+    }
 }

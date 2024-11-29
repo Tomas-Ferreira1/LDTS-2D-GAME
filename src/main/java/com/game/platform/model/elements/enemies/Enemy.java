@@ -26,4 +26,6 @@ public abstract class Enemy extends Element {
             this.sideMovement = "left";
         }
     }
+
+    public abstract String getSpritePath();
 }
