@@ -75,7 +75,7 @@ public class LoadMapArena extends ArenaFactory {
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'C') collectables.add(new Coin(x, y, 4, 4));
+                if (line.charAt(x) == 'C') collectables.add(new Coin(x, y, 2, 2));
         }
 
         return collectables;
@@ -89,7 +89,7 @@ public class LoadMapArena extends ArenaFactory {
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'M') enemies.add(new Monster(x,y, 6, 6));
+                if (line.charAt(x) == 'M') enemies.add(new Monster(x,y, 6, 4));
         }
 
         return enemies;
@@ -100,7 +100,7 @@ public class LoadMapArena extends ArenaFactory {
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'P') return new Player(x, y, 6, 10);
+                if (line.charAt(x) == 'P') return new Player(x, y, 7, 8);
         }
         return null;
     }
