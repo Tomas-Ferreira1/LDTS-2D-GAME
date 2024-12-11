@@ -99,4 +99,9 @@ public class Arena {
         setNumber_collected(getNumber_collected() + 1);
     }
 
+    public void update() {
+        if (player != null) {
+            player.update();
+        }
+    }
 }

@@ -7,6 +7,8 @@ import com.game.platform.model.elements.CollisionBox;
 import com.game.platform.model.elements.Position;
 import com.game.platform.model.elements.fixed.collectable.Coin;
 import com.game.platform.model.elements.fixed.collectable.Collectable;
+import com.game.platform.model.elements.player.GroundState;
+import com.game.platform.model.elements.player.JumpingState;
 import com.game.platform.model.elements.player.Player;
 
 import java.io.IOException;
@@ -57,9 +59,15 @@ public class PlayerController extends GameController{
     }
 
     private void movePlayerUp() {
-        Position newPos = getModel().getPlayer().getPosition().goUp();
-        CollisionBox newCollisionBox = new CollisionBox(newPos, getModel().getPlayer().getCollisionBox().getWidth(), getModel().getPlayer().getCollisionBox().getHeight());
-        movePlayer(newCollisionBox);
+        Player player = getModel().getPlayer();
+
+        // Verifica se o jogador está no chão, para que ele só possa pular se estiver no chão
+        if (player.getCurrentState() instanceof GroundState) {
+            // Muda o estado do jogador para JumpingState (Inicia o salto)
+            player.setState(new JumpingState());
+        }
+
+        // Agora que o estado do jogador foi alterado, a física do salto será tratada no próximo update
     }
 
     private void movePlayerRight() {
