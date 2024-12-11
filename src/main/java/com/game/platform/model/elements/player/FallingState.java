@@ -1,18 +1,30 @@
 package com.game.platform.model.elements.player;
 
+import com.game.platform.model.Arena.Arena;
+import com.game.platform.model.elements.CollisionBox;
+import com.game.platform.model.elements.Position;
+
 public class FallingState implements PlayerState {
 
-    private static final int GRAVITY = 1;  // Gravidade que afeta a queda
+    private static final double GRAVITY = 0.1;  // Gravidade que afeta a queda
 
     @Override
-    public void handle(Player player) {
-        // Atualizar a posição do jogador enquanto ele está caindo
-        player.getPosition().setY(player.getPosition().getY() + GRAVITY);
+    public void handle(Player player, Arena arena) {
+        // Atualiza a posição Y do jogador com a gravidade
+        Position currentPos = player.getPosition();
+        Position newPos = currentPos.goDown();  // Move para baixo no eixo Y
 
-        // Se o jogador atinge o chão, muda para GroundState
-        if (player.getPosition().getY() >= 0) {  // Verifique a colisão com o chão
+        // Cria a colisão na nova posição do jogador
+        CollisionBox newCollisionBox = new CollisionBox(newPos, player.getCollisionBox().getWidth(), player.getCollisionBox().getHeight());
+
+        // Verifica se a nova posição está livre (sem colisão com obstáculos, como o chão ou paredes)
+        if (arena.isEmpty(newCollisionBox)) {
+            // Se a posição estiver livre, o jogador pode continuar caindo
+            player.setPosition(newPos);
+        } else {
+            // Se houver uma colisão (por exemplo, o jogador atingiu o chão ou uma plataforma), o jogador para de cair
             player.setState(new GroundState());
-            player.getPosition().setY(0);  // Coloca o jogador no chão
+            player.getPosition().setY(currentPos.getY());  // Posiciona o jogador no "chão"
         }
     }
 }

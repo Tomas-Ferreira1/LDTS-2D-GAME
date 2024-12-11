@@ -1,5 +1,6 @@
 package com.game.platform.model.elements.player;
 
+import com.game.platform.model.Arena.Arena;
 import com.game.platform.model.elements.Element;
 
 import java.io.IOException;
@@ -18,15 +19,15 @@ public class Player extends Element {
         this.currentState = new GroundState();  // O jogador começa no chão
     }
 
-    public void decreaseLives(){
+    public void decreaseLives() {
         this.lives--;
     }
 
-    public void increaseLives(){
+    public void increaseLives() {
         this.lives++;
     }
 
-    public int getLives(){
+    public int getLives() {
         return this.lives;
     }
 
@@ -34,9 +35,9 @@ public class Player extends Element {
         this.currentState = state;
     }
 
-    public void update() {
-        // Atualiza o estado do jogador com base no estado atual
-        this.currentState.handle(this);
+    public void update(Arena arena) {
+        // Atualiza o estado do jogador com base no estado atual, passando a Arena
+        this.currentState.handle(this, arena);
     }
 
     public boolean isJumping() {

@@ -1,5 +1,7 @@
 package com.game.platform.model.elements.player;
 
+import com.game.platform.model.Arena.Arena;
+
 public interface PlayerState {
-    void handle(Player player);  // Método para manipular o comportamento do jogador de acordo com o estado
+    void handle(Player player, Arena arena);  // Passa a Arena como parâmetro
 }

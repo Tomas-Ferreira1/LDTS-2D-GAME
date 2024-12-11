@@ -1,18 +1,28 @@
 package com.game.platform.model.elements.player;
 
+import com.game.platform.model.Arena.Arena;
+
 public class JumpingState implements PlayerState {
 
-    private static final int JUMP_VELOCITY = -10;  // Velocidade inicial do salto
-    private static final int GRAVITY = 1;  // Gravidade que afeta a queda
+    private static final int JUMP_VELOCITY = -5;  // Velocidade inicial do salto (quanto mais negativo, mais alto o salto)
+    private static final double GRAVITY = 0.8;  // Gravidade que afeta a queda
+
+    private double velocityY = JUMP_VELOCITY;  // A velocidade inicial do salto
+    private boolean isAscending = true;     // Indicador se o jogador está subindo ou descendo
 
     @Override
-    public void handle(Player player) {
-        // Atualizar a posição do jogador enquanto ele está saltando
-        player.getPosition().setY(player.getPosition().getY() + JUMP_VELOCITY);
+    public void handle(Player player, Arena arena) {
+        // Verificar se o jogador ainda está subindo
+        if (isAscending) {
+            player.getPosition().setY((int) (player.getPosition().getY() + velocityY));
 
-        // Se o jogador atinge uma altura máxima ou colide com uma plataforma, muda para FallingState
-        if (player.getPosition().getY() <= 0) {  // Verifique a altura máxima atingida
-            player.setState(new FallingState());
+            // Quando a velocidade de subida for zero ou positiva, o jogador começa a descer (se atingiu altura máxima)
+            if (velocityY >= 0) {
+                isAscending = false;  // O jogador começa a descer
+                player.setState(new FallingState());
+            } else {
+                velocityY = velocityY + GRAVITY;  // Aceleração devido à gravidade, a velocidade de subida diminui
+            }
         }
     }
 }

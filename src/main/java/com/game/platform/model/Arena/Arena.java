@@ -45,7 +45,6 @@ public class Arena {
         this.collectables = collectables;
     }
 
-
     public void setPlayer(Player player) {
         this.player = player;
     }
@@ -101,7 +100,7 @@ public class Arena {
 
     public void update() {
         if (player != null) {
-            player.update();
+            player.update(this);  // Passa a Arena para o Player
         }
     }
 }
