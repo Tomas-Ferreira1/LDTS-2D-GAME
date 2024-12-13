@@ -9,6 +9,5 @@ public class GroundState implements PlayerState {
         if (player.isJumping()) {
             player.setState(new JumpingState());
         }
-        // Pode adicionar lógica adicional para movimentação ou colisões enquanto no chão.
     }
 }

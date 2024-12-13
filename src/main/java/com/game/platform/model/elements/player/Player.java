@@ -1,7 +1,9 @@
 package com.game.platform.model.elements.player;
 
 import com.game.platform.model.Arena.Arena;
+import com.game.platform.model.elements.CollisionBox;
 import com.game.platform.model.elements.Element;
+import com.game.platform.model.elements.Position;
 
 import java.io.IOException;
 
@@ -47,5 +49,23 @@ public class Player extends Element {
 
     public PlayerState getCurrentState() {
         return currentState;
+    }
+
+    public void move(Position newPosition, Arena arena) {
+        CollisionBox newCollisionBox = new CollisionBox(
+                newPosition,
+                this.getCollisionBox().getWidth(),
+                this.getCollisionBox().getHeight()
+        );
+
+        if (arena.isEmpty(newCollisionBox)) {
+            if (arena.isEnemy(newCollisionBox)) {
+                decreaseLives();
+            }
+            if (arena.isCollectable(newCollisionBox)) {
+                arena.collect(newCollisionBox);
+            }
+            this.setPosition(newPosition);
+        }
     }
 }

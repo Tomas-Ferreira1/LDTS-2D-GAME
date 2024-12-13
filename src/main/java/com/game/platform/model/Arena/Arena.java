@@ -100,7 +100,19 @@ public class Arena {
 
     public void update() {
         if (player != null) {
-            player.update(this);  // Passa a Arena para o Player
+            player.update(this);
         }
     }
+
+    public void collect(CollisionBox collisionBox) {
+        collectables.removeIf(collectable -> {
+            if (collectable.getCollisionBox().collidesWith(collisionBox)) {
+                collectable.collect();
+                plus_number_collected();
+                return true;
+            }
+            return false;
+        });
+    }
+
 }
