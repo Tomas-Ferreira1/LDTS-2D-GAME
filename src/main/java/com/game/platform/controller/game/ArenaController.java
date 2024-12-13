@@ -28,7 +28,7 @@ public class ArenaController extends GameController{
             playerController.step(application, action, time);
             enemyController.step(application, action, time);
 
-            getModel().getPlayer().update(getModel());
+            getModel().update();
         }
     }
 }

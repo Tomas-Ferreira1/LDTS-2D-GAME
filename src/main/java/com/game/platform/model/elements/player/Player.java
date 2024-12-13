@@ -13,12 +13,12 @@ public class Player extends Element {
 
     public Player(int x, int y) {
         super(x, y);
-        this.currentState = new GroundState();  // O jogador começa no chão
+        this.currentState = new GroundState();
     }
 
     public Player(int x, int y, int width, int height) throws IOException {
         super(x, y, width, height);
-        this.currentState = new GroundState();  // O jogador começa no chão
+        this.currentState = new GroundState();
     }
 
     public void decreaseLives() {
@@ -38,12 +38,10 @@ public class Player extends Element {
     }
 
     public void update(Arena arena) {
-        // Atualiza o estado do jogador com base no estado atual, passando a Arena
         this.currentState.handle(this, arena);
     }
 
     public boolean isJumping() {
-        // Verifica se o jogador está saltando (seu comportamento de salto ainda pode ser controlado por outro fator)
         return this.currentState instanceof JumpingState;
     }
 
@@ -68,4 +66,25 @@ public class Player extends Element {
             this.setPosition(newPosition);
         }
     }
+
+    public void startRunning(boolean movingRight) {
+        if (currentState instanceof RunningState runningState) {
+            // Atualiza a direção e mantém a aceleração
+            runningState.setKeyPressed(true);
+            runningState.setDirection(movingRight);
+        } else {
+            // Define um novo estado de corrida com aceleração e atrito mais suaves
+            this.setState(new RunningState(movingRight, 1.0, 3.0, 0.3, 0.2));
+        }
+    }
+
+
+    public void stopRunning() {
+        // Se o jogador está em RunningState, ativa o atrito
+        if (currentState instanceof RunningState) {
+            ((RunningState) currentState).setKeyPressed(false);
+        }
+    }
+
+
 }

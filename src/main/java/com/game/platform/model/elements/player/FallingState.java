@@ -4,7 +4,7 @@ import com.game.platform.model.Arena.Arena;
 import com.game.platform.model.elements.CollisionBox;
 import com.game.platform.model.elements.Position;
 
-public class FallingState implements PlayerState {
+public class FallingState extends PlayerState {
 
     private static final double GRAVITY = 0.1;  // Gravidade que afeta a queda
 

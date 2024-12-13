@@ -1,0 +1,58 @@
+package com.game.platform.model.elements.player;
+
+import com.game.platform.model.Arena.Arena;
+import com.game.platform.model.elements.Position;
+
+public class RunningState extends PlayerState {
+
+    private double velocityX; // Velocidade atual no eixo X
+    private final double maxVelocityX; // Velocidade máxima no eixo X
+    private final double accelerationX; // Aceleração horizontal
+    private final double friction; // Atrito ao parar
+    private boolean movingRight; // Indica a direção atual do movimento
+    private boolean keyPressed; // Indica se a tecla está pressionada
+
+    public RunningState(boolean movingRight, double initialVelocityX, double maxVelocityX, double accelerationX, double friction) {
+        this.movingRight = movingRight;
+        this.velocityX = initialVelocityX;
+        this.maxVelocityX = maxVelocityX;
+        this.accelerationX = accelerationX;
+        this.friction = friction;
+        this.keyPressed = true; // Inicialmente, a tecla está pressionada
+    }
+
+    public void setKeyPressed(boolean keyPressed) {
+        this.keyPressed = keyPressed;
+    }
+
+    public void setDirection(boolean movingRight) {
+        this.movingRight = movingRight;
+    }
+
+    @Override
+    public void handle(Player player, Arena arena) {
+        if (keyPressed) {
+            // Aceleração enquanto a tecla está pressionada
+            if (velocityX < maxVelocityX) {
+                velocityX += accelerationX;
+            }
+        } else {
+            // Atrito ao parar
+            if (velocityX > 0) {
+                velocityX -= friction;
+                if (velocityX < 0) velocityX = 0; // Impede valores negativos
+            } else {
+                velocityX = 0; // Para completamente
+                player.setState(new GroundState()); // Retorna ao estado de chão
+                return;
+            }
+        }
+
+        // Calcula a nova posição no eixo X
+        Position currentPos = player.getPosition();
+        Position newPos = currentPos.goRight(movingRight ? (int) velocityX : (int) -velocityX);
+
+        // Move o jogador, considerando colisões
+        player.move(newPos, arena);
+    }
+}

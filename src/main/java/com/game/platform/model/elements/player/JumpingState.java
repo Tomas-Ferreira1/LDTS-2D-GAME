@@ -2,7 +2,7 @@ package com.game.platform.model.elements.player;
 
 import com.game.platform.model.Arena.Arena;
 
-public class JumpingState implements PlayerState {
+public class JumpingState extends PlayerState {
 
     private static final int JUMP_VELOCITY = -5;  // Velocidade inicial do salto (quanto mais negativo, mais alto o salto)
     private static final double GRAVITY = 0.8;  // Gravidade que afeta a queda

@@ -12,8 +12,8 @@ public class Position {
 
     public Position goLeft() {return new Position(x - 1, y);}
 
-    public Position goRight() {
-        return new Position(x + 1, y);
+    public Position goRight(int velocityX) {
+        return new Position(x + velocityX, y);
     }
 
     public Position goUp() {
