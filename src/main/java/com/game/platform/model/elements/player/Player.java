@@ -11,6 +11,21 @@ public class Player extends Element {
     private int lives = 3;
     private PlayerState currentState;
 
+    // Gravidade e velocidade máxima como constantes
+    public static final double GRAVITY = 0.03; // Gravidade
+    public static final double MAX_FALL_SPEED = 1.5; // Velocidade máxima de queda
+
+    private double velocityY = 0; // Velocidade vertical
+
+    public double getVelocityY() {
+        return velocityY;
+    }
+
+    public void setVelocityY(double velocityY) {
+        this.velocityY = velocityY;
+    }
+
+
     public Player(int x, int y) {
         super(x, y);
         this.currentState = new GroundState();
@@ -74,7 +89,7 @@ public class Player extends Element {
             runningState.setDirection(movingRight);
         } else {
             // Define um novo estado de corrida com aceleração e atrito mais suaves
-            this.setState(new RunningState(movingRight, 1.0, 3.0, 0.3, 0.2));
+            this.setState(new RunningState(movingRight, 0.3, 3.0, 0.3, 0.2));
         }
     }
 
