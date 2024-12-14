@@ -6,6 +6,7 @@ import com.game.platform.model.elements.fixed.collectable.Coin;
 import com.game.platform.model.elements.fixed.collectable.Collectable;
 import com.game.platform.model.elements.fixed.walls.Floor;
 import com.game.platform.model.elements.fixed.walls.Grass;
+import com.game.platform.model.elements.fixed.walls.Trap;
 import com.game.platform.model.elements.player.Player;
 import com.game.platform.model.elements.fixed.walls.Walls;
 
@@ -24,7 +25,7 @@ public class LoadMapArena extends ArenaFactory {
     public LoadMapArena(int map) throws IOException {
         this.map = map;
 
-        URL resource = LoadMapArena.class.getResource("/Maps/map1.txt");
+        URL resource = LoadMapArena.class.getResource("/Maps/map2.txt");
         System.out.println(resource);
         assert resource != null;
         BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
@@ -61,7 +62,8 @@ public class LoadMapArena extends ArenaFactory {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++) {
                 if (line.charAt(x) == '-') walls.add(new Floor(x, y, 1, 1));
-                if (line.charAt(x) == '_') walls.add(new Grass(x, y, 1, 1));
+                else if (line.charAt(x) == '_') walls.add(new Grass(x, y, 1, 1));
+                else if (line.charAt(x) == 'T') walls.add(new Trap(x, y, 3, 3));
             }
         }
 
