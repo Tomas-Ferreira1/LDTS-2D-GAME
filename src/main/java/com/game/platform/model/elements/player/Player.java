@@ -4,6 +4,7 @@ import com.game.platform.model.Arena.Arena;
 import com.game.platform.model.elements.CollisionBox;
 import com.game.platform.model.elements.Element;
 import com.game.platform.model.elements.Position;
+import com.game.platform.model.elements.Vector;
 
 import java.io.IOException;
 
@@ -11,29 +12,29 @@ public class Player extends Element {
     private int lives = 3;
     private PlayerState currentState;
 
-    // Gravidade e velocidade máxima como constantes
-    public static final double GRAVITY = 0.03; // Gravidade
-    public static final double MAX_FALL_SPEED = 1.5; // Velocidade máxima de queda
-
-    private double velocityY = 0; // Velocidade vertical
-
-    public double getVelocityY() {
-        return velocityY;
-    }
-
-    public void setVelocityY(double velocityY) {
-        this.velocityY = velocityY;
-    }
+    private Vector velocity;
+    private final Vector maxVelocity;
+    private final Vector accelaration;
+    private boolean isFacingRight;
+    private Arena arena;
 
 
-    public Player(int x, int y) {
+    public Player(int x, int y, Arena arena) {
         super(x, y);
-        this.currentState = new GroundState();
+        this.velocity = new Vector(0,0);
+        this.maxVelocity = new Vector(3,3);
+        this.accelaration = new Vector(0.5,3);
+        this.isFacingRight = true;
+        this.currentState = new GroundState(this);
     }
 
-    public Player(int x, int y, int width, int height) throws IOException {
+    public Player(int x, int y, int width, int height, Arena arena) throws IOException {
         super(x, y, width, height);
-        this.currentState = new GroundState();
+        this.velocity = new Vector(0,0);
+        this.maxVelocity = new Vector(3,3);
+        this.accelaration = new Vector(0.5,3);
+        this.arena = arena;
+        this.currentState = new GroundState(this);
     }
 
     public void decreaseLives() {
@@ -82,14 +83,50 @@ public class Player extends Element {
         }
     }
 
-    public void startRunning(boolean movingRight) {
+    public Vector getVelocity() {
+        return velocity;
+    }
+
+    public void setVelocity(Vector velocity) {
+        this.velocity = velocity;
+    }
+
+    public boolean isFacingRight() {
+        return isFacingRight;
+    }
+
+    public void changeFacingRight(){
+        this.isFacingRight = !this.isFacingRight;
+    }
+
+    public double getAccelarationX(){
+        return accelaration.x();
+    }
+
+    public double getAccelarationY(){
+        return accelaration.y();
+    }
+
+    public double getMaxVelocityX(){
+        return maxVelocity.x();
+    }
+
+    public double getMaxVelocityY(){
+        return maxVelocity.y();
+    }
+
+    public Position updatePosition(){
+        return new Position(getPosition().getX() + (int) velocity.x(), getPosition().getY() + (int) velocity.y());
+    }
+
+    /*public void startRunning(boolean movingRight) {
         if (currentState instanceof RunningState runningState) {
             // Atualiza a direção e mantém a aceleração
             runningState.setKeyPressed(true);
             runningState.setDirection(movingRight);
         } else {
             // Define um novo estado de corrida com aceleração e atrito mais suaves
-            this.setState(new RunningState(movingRight, 0.3, 3.0, 0.3, 0.2));
+            this.setState(new RunningState(movingRight, 1.0, 3.0, 0.3, 0.2));
         }
     }
 
@@ -99,7 +136,7 @@ public class Player extends Element {
         if (currentState instanceof RunningState) {
             ((RunningState) currentState).setKeyPressed(false);
         }
-    }
+    }*/
 
     public String getAnimation() {
         if (currentState instanceof JumpingState) {

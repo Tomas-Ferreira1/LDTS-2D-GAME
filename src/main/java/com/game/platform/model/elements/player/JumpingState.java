@@ -10,7 +10,11 @@ public class JumpingState extends PlayerState {
     private double velocityY = JUMP_VELOCITY;  // A velocidade inicial do salto
     private boolean isAscending = true;     // Indicador se o jogador está subindo ou descendo
 
-    @Override
+    public JumpingState(Player player) {
+        super(player);
+    }
+
+    /*@Override
     public void handle(Player player, Arena arena) {
         // Verificar se o jogador ainda está subindo
         if (isAscending) {
@@ -24,5 +28,5 @@ public class JumpingState extends PlayerState {
                 velocityY = velocityY + GRAVITY;  // Aceleração devido à gravidade, a velocidade de subida diminui
             }
         }
-    }
+    }*/
 }

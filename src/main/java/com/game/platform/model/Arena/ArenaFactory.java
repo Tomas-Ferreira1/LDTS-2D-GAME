@@ -22,15 +22,18 @@ public abstract class ArenaFactory {
 
     protected abstract List<Enemy> createEnemies() throws IOException;
 
-    protected abstract Player createPlayer() throws IOException;
+    protected abstract Player createPlayer(Arena arena) throws IOException;
 
     public Arena criarArena() throws IOException {
         Arena arena = new Arena(getWidth(),getHeight());
 
-        arena.setPlayer(createPlayer());
+        /*arena.setPlayer(createPlayer());*/
         arena.setEnemies(createEnemies());
         arena.setWalls(createWalls());
         arena.setCollectables(createCollectables());
+
+        Player player = createPlayer(arena);
+        arena.setPlayer(player);
 
         return arena;
     }

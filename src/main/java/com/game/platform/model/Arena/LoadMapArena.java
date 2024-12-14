@@ -98,11 +98,11 @@ public class LoadMapArena extends ArenaFactory {
     }
 
     @Override
-    protected Player createPlayer() throws IOException {
+    protected Player createPlayer(Arena arena) throws IOException {
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'P') return new Player(x, y, 7, 8);
+                if (line.charAt(x) == 'P') return new Player(x, y, 7, 8, arena);
         }
         return null;
     }

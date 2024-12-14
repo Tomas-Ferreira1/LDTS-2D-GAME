@@ -8,7 +8,11 @@ public class FallingState extends PlayerState {
 
     private static final double GRAVITY = 0.1;  // Gravidade que afeta a queda
 
-    @Override
+    public FallingState(Player player) {
+        super(player);
+    }
+
+    /*@Override
     public void handle(Player player, Arena arena) {
         // Atualiza a posição Y do jogador com a gravidade
         Position currentPos = player.getPosition();
@@ -26,5 +30,5 @@ public class FallingState extends PlayerState {
             player.setState(new GroundState());
             player.getPosition().setY(currentPos.getY());  // Posiciona o jogador no "chão"
         }
-    }
+    }*/
 }
