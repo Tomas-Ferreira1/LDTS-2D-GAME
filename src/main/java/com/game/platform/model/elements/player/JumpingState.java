@@ -17,17 +17,23 @@ public class JumpingState extends PlayerState {
 
     @Override
     public Vector updateVelocity(Vector velocity) {
-        return null;
+        Vector newVelocity = new Vector(
+                velocity.x() * getPlayer().getArena().getFriction(),
+                velocity.y() + getPlayer().getArena().getGravity()
+        );
+        return limitVelocity(applyCollisions(newVelocity, getPlayer().getArena()));
     }
 
     @Override
     public Vector jump() {
-        return null;
+        return updateVelocity(getPlayer().getVelocity());
     }
 
     @Override
     public PlayerState getNextState() {
-        return null;
+        if (getPlayer().getVelocity().y() >= 0)
+            return new FallingState(getPlayer());
+        return this;
     }
 
     /*@Override
