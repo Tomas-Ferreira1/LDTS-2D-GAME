@@ -5,7 +5,7 @@ import com.game.platform.model.elements.Position;
 import com.game.platform.model.elements.Vector;
 
 public class RunningState extends PlayerState {
-    public static final double MIN_VELOCITY = 1.5;
+    public static final double MIN_VELOCITY = 0.1;
 
     public RunningState(Player player) {
         super(player);
@@ -13,20 +13,30 @@ public class RunningState extends PlayerState {
 
     @Override
     public Vector updateVelocity(Vector velocity) {
-        return null;
+        Vector newVelocity = new Vector(
+                velocity.x() * getPlayer().getArena().getFriction(),
+                velocity.y()
+        );
+        return limitVelocity(applyCollisions(newVelocity, getPlayer().getArena()));
     }
 
     @Override
     public Vector jump() {
-        return null;
+        Vector newVelocity = new Vector(
+                getPlayer().getVelocity().x(),
+                getPlayer().getVelocity().y() - getPlayer().getAccelarationY()
+        );
+        return updateVelocity(newVelocity);
     }
 
     @Override
     public PlayerState getNextState() {
-        return null;
+        if (!getPlayer().isOnGround())
+            return getNextOnAirState();
+        if (Math.abs(getPlayer().getVelocity().x()) < RunningState.MIN_VELOCITY)
+            return new GroundState(getPlayer());
+        return this;
     }
-
-
 
 
     /*

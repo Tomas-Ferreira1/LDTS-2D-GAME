@@ -7,8 +7,6 @@ import com.game.platform.model.elements.Vector;
 
 public class FallingState extends PlayerState {
 
-    private static final double GRAVITY = 0.1;  // Gravidade que afeta a queda
-
     public FallingState(Player player) {
         super(player);
     }
@@ -16,7 +14,7 @@ public class FallingState extends PlayerState {
     @Override
     public Vector updateVelocity(Vector velocity) {
         Vector newVelocity = new Vector(
-                velocity.x() * getPlayer().getArena().getFriction(),
+                velocity.x() /** getPlayer().getArena().getFriction()*/,
                 velocity.y() + getPlayer().getArena().getGravity()
         );
         return limitVelocity(applyCollisions(newVelocity, getPlayer().getArena()));

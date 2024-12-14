@@ -21,7 +21,7 @@ public class GroundState extends PlayerState {
     @Override
     public Vector updateVelocity(Vector velocity) {
         Vector newVelocity = new Vector(
-                velocity.x() * getPlayer().getArena().getFriction(),
+                velocity.x() /** getPlayer().getArena().getFriction()*/,
                 velocity.y()
         );
         return limitVelocity(applyCollisions(newVelocity, getPlayer().getArena()));

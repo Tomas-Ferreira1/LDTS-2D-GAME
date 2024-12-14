@@ -12,7 +12,7 @@ public class Player extends Element {
     private int lives = 3;
     private PlayerState currentState;
 
-    private Vector velocity = new Vector(0,0);
+    private Vector velocity;
     private final Vector maxVelocity;
     private final Vector accelaration;
     private boolean isFacingRight;
@@ -22,7 +22,7 @@ public class Player extends Element {
     public Player(int x, int y, Arena arena) {
         super(x, y);
         this.velocity = new Vector(0,0);
-        this.maxVelocity = new Vector(3,3);
+        this.maxVelocity = new Vector(2,3);
         this.accelaration = new Vector(0.5,3);
         this.isFacingRight = true;
         this.currentState = new GroundState(this);
@@ -157,40 +157,4 @@ public class Player extends Element {
     public PlayerState getNextState() {
         return currentState.getNextState();
     }
-
-
-    /*public void startRunning(boolean movingRight) {
-        if (currentState instanceof RunningState runningState) {
-            // Atualiza a direção e mantém a aceleração
-            runningState.setKeyPressed(true);
-            runningState.setDirection(movingRight);
-        } else {
-            // Define um novo estado de corrida com aceleração e atrito mais suaves
-            this.setState(new RunningState(movingRight, 1.0, 3.0, 0.3, 0.2));
-        }
-    }
-
-
-    public void stopRunning() {
-        // Se o jogador está em RunningState, ativa o atrito
-        if (currentState instanceof RunningState) {
-            ((RunningState) currentState).setKeyPressed(false);
-        }
-    }*/
-
-    public String getAnimation() {
-        if (currentState instanceof JumpingState) {
-            return "jumping"; // Animação de pulo
-        } else if (currentState instanceof FallingState) {
-            return "falling"; // Animação de queda
-        } else if (currentState instanceof RunningState) {
-            return "running"; // Animação de corrida
-        } else {
-            return "idle"; // Animação de ocioso
-        }
-    }
-
-
-
-
 }

@@ -5,12 +5,6 @@ import com.game.platform.model.elements.Vector;
 
 public class JumpingState extends PlayerState {
 
-    private static final int JUMP_VELOCITY = -5;  // Velocidade inicial do salto (quanto mais negativo, mais alto o salto)
-    private static final double GRAVITY = 0.8;  // Gravidade que afeta a queda
-
-    private double velocityY = JUMP_VELOCITY;  // A velocidade inicial do salto
-    private boolean isAscending = true;     // Indicador se o jogador está subindo ou descendo
-
     public JumpingState(Player player) {
         super(player);
     }
@@ -18,7 +12,7 @@ public class JumpingState extends PlayerState {
     @Override
     public Vector updateVelocity(Vector velocity) {
         Vector newVelocity = new Vector(
-                velocity.x() * getPlayer().getArena().getFriction(),
+                velocity.x() /** getPlayer().getArena().getFriction()*/,
                 velocity.y() + getPlayer().getArena().getGravity()
         );
         return limitVelocity(applyCollisions(newVelocity, getPlayer().getArena()));

@@ -23,8 +23,8 @@ public class PlayerController extends GameController {
         if (action == GUI.Action.UP) {
             player.setVelocity(player.jump());
         }
-        if (action == GUI.Action.RIGHT) {
-            player.setVelocity(player.moveLeft());
+        else if (action == GUI.Action.RIGHT) {
+            player.setVelocity(player.moveRight());
             player.putFacingRight(true);
         } else if (action == GUI.Action.LEFT) {
             player.setVelocity(player.moveLeft());
