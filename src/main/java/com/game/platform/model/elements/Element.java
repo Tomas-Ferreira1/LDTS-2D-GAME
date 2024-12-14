@@ -25,6 +25,7 @@ public class Element {
         collisionBox.setPosition(position);
     }
 
+
     public CollisionBox getCollisionBox() {
         return collisionBox;
     }
