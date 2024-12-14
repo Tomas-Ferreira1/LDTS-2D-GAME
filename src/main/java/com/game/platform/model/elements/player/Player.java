@@ -12,7 +12,7 @@ public class Player extends Element {
     private int lives = 3;
     private PlayerState currentState;
 
-    private Vector velocity;
+    private Vector velocity = new Vector(0,0);
     private final Vector maxVelocity;
     private final Vector accelaration;
     private boolean isFacingRight;
@@ -37,6 +37,10 @@ public class Player extends Element {
         this.currentState = new GroundState(this);
     }
 
+    public Arena getArena() {
+        return arena;
+    }
+
     public void decreaseLives() {
         this.lives--;
     }
@@ -53,9 +57,9 @@ public class Player extends Element {
         this.currentState = state;
     }
 
-    public void update(Arena arena) {
+    /*public void update(Arena arena) {
         this.currentState.handle(this, arena);
-    }
+    }*/
 
     public boolean isJumping() {
         return this.currentState instanceof JumpingState;
@@ -95,8 +99,8 @@ public class Player extends Element {
         return isFacingRight;
     }
 
-    public void changeFacingRight(){
-        this.isFacingRight = !this.isFacingRight;
+    public void putFacingRight(boolean isFacingRight){
+        this.isFacingRight = isFacingRight;
     }
 
     public double getAccelarationX(){
@@ -118,6 +122,42 @@ public class Player extends Element {
     public Position updatePosition(){
         return new Position(getPosition().getX() + (int) velocity.x(), getPosition().getY() + (int) velocity.y());
     }
+
+    public boolean isOnGround() {
+        Position currentPosition = getPosition();
+
+        CollisionBox boxBelow = new CollisionBox(
+                new Position(
+                        currentPosition.getX(),
+                        currentPosition.getY() + 1
+                ),
+                getCollisionBox().getWidth(),
+                getCollisionBox().getHeight()
+        );
+
+        return !arena.isEmpty(boxBelow);
+    }
+
+    public Vector jump() {
+        return currentState.jump();
+    }
+
+    public Vector moveLeft() {
+        return currentState.movePlayerLeft();
+    }
+
+    public Vector moveRight() {
+        return currentState.movePlayerRight();
+    }
+
+    public Vector updateVelocity() {
+        return currentState.updateVelocity(velocity);
+    }
+
+    public PlayerState getNextState() {
+        return currentState.getNextState();
+    }
+
 
     /*public void startRunning(boolean movingRight) {
         if (currentState instanceof RunningState runningState) {

@@ -2,12 +2,28 @@ package com.game.platform.model.elements.player;
 
 import com.game.platform.model.Arena.Arena;
 import com.game.platform.model.elements.Position;
+import com.game.platform.model.elements.Vector;
 
 public class RunningState extends PlayerState {
     public static final double MIN_VELOCITY = 1.5;
 
     public RunningState(Player player) {
         super(player);
+    }
+
+    @Override
+    public Vector updateVelocity(Vector velocity) {
+        return null;
+    }
+
+    @Override
+    public Vector jump() {
+        return null;
+    }
+
+    @Override
+    public PlayerState getNextState() {
+        return null;
     }
 
 

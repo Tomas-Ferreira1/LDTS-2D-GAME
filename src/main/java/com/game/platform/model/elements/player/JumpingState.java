@@ -1,6 +1,7 @@
 package com.game.platform.model.elements.player;
 
 import com.game.platform.model.Arena.Arena;
+import com.game.platform.model.elements.Vector;
 
 public class JumpingState extends PlayerState {
 
@@ -12,6 +13,21 @@ public class JumpingState extends PlayerState {
 
     public JumpingState(Player player) {
         super(player);
+    }
+
+    @Override
+    public Vector updateVelocity(Vector velocity) {
+        return null;
+    }
+
+    @Override
+    public Vector jump() {
+        return null;
+    }
+
+    @Override
+    public PlayerState getNextState() {
+        return null;
     }
 
     /*@Override

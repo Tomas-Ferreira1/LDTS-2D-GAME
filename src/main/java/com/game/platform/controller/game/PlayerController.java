@@ -18,27 +18,27 @@ public class PlayerController extends GameController {
 
     @Override
     public void step(Application application, GUI.Action action, long time) throws IOException {
-        if (action == GUI.Action.UP) movePlayerUp();
+        Player player = getModel().getPlayer();
+
+        if (action == GUI.Action.UP) {
+            player.setVelocity(player.jump());
+        }
         if (action == GUI.Action.RIGHT) {
-            getModel().getPlayer().startRunning(true); // Inicia corrida para a direita
+            player.setVelocity(player.moveLeft());
+            player.putFacingRight(true);
         } else if (action == GUI.Action.LEFT) {
-            getModel().getPlayer().startRunning(false); // Inicia corrida para a esquerda
-        } else {
-            getModel().getPlayer().stopRunning(); // Para de correr se não estiver pressionando esquerda/direita
+            player.setVelocity(player.moveLeft());
+            player.putFacingRight(false);
+        }else{
+            player.setVelocity(player.updateVelocity());
         }
-        if (action == GUI.Action.DOWN) movePlayerDown();
+        player.setPosition(player.updatePosition());
+        player.setState(player.getNextState());
+
+        if(player.getCurrentState() == null){
+            player.setState(new GroundState(player));
+        }
+
     }
 
-    private void movePlayerDown() {
-        Player player = getModel().getPlayer();
-        Position newPos = player.getPosition().goDown();
-        player.move(newPos, getModel());
-    }
-
-    private void movePlayerUp() {
-        Player player = getModel().getPlayer();
-        if (player.getCurrentState() instanceof GroundState) {
-            player.setState(new JumpingState());
-        }
-    }
 }

@@ -14,6 +14,8 @@ public class Arena {
     private int number_collected = 0;
     private final int width;
     private final int height;
+    private final double gravity;
+    private final double friction;
 
     private Player player;
     private List<Enemy> enemies;
@@ -23,6 +25,16 @@ public class Arena {
     public Arena(int width, int height) {
         this.width = width;
         this.height = height;
+        this.gravity = 0.25;
+        this.friction = 0.75;
+    }
+
+    public double getGravity() {
+        return gravity;
+    }
+
+    public double getFriction() {
+        return friction;
     }
 
     public int getWidth() {
@@ -98,11 +110,11 @@ public class Arena {
         setNumber_collected(getNumber_collected() + 1);
     }
 
-    public void update() {
+    /*public void update() {
         if (player != null) {
             player.update(this);
         }
-    }
+    }*/
 
     public void collect(CollisionBox collisionBox) {
         collectables.removeIf(collectable -> {
