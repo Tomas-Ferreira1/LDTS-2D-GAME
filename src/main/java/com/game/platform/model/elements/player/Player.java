@@ -157,4 +157,16 @@ public class Player extends Element {
     public PlayerState getNextState() {
         return currentState.getNextState();
     }
+
+    public String getAnimation() {
+        if (currentState instanceof JumpingState) {
+            return "jumping"; // Animação de pulo
+        } else if (currentState instanceof FallingState) {
+            return "falling"; // Animação de queda
+        } else if (currentState instanceof RunningState) {
+            return "running"; // Animação de corrida
+        } else {
+            return "idle"; // Animação de ocioso
+        }
+    }
 }
