@@ -9,7 +9,7 @@ import com.game.platform.model.elements.Vector;
 import java.io.IOException;
 
 public class Player extends Element {
-    private int lives = 3;
+    private int lives = 1;
     private PlayerState currentState;
 
     private Vector velocity;
@@ -79,6 +79,10 @@ public class Player extends Element {
         if (arena.isEmpty(newCollisionBox)) {
             if (arena.isEnemy(newCollisionBox)) {
                 decreaseLives();
+            }
+            if (arena.isShield(newCollisionBox)){
+                increaseLives();
+                arena.erase(newCollisionBox);
             }
             if (arena.isCollectable(newCollisionBox)) {
                 arena.collect(newCollisionBox);

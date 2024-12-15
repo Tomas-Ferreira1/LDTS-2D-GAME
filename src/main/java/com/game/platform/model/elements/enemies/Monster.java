@@ -14,6 +14,9 @@ public class Monster extends Enemy {
 
     @Override
     public String getSpritePath() {
-        return "src/main/resources/Sprites/Enemies/monster.png";
+        if(getSideMovement().equals("left"))
+            return "src/main/resources/Sprites/Enemies/monsterLeft.png";
+        else
+            return "src/main/resources/Sprites/Enemies/monsterRight.png";
     }
 }
