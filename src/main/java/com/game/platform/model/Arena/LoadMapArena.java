@@ -30,7 +30,7 @@ public class LoadMapArena extends ArenaFactory {
     public LoadMapArena(int map) throws IOException {
         this.map = map;
 
-        URL resource = LoadMapArena.class.getResource("/Maps/map1.txt");
+        URL resource = LoadMapArena.class.getResource("/Maps/map2.txt");
         System.out.println(resource);
         assert resource != null;
         BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
