@@ -44,7 +44,7 @@ public class EnemyController extends GameController {
     }
 
     private Position getNextPosition(Enemy enemy) {
-        int x = enemy.getSideMovement().equals("left") ? -1 : 1;
+        int x = enemy.getSideMovement().equals("left") ? -2 : 2;
         return new Position(enemy.getPosition().getX() + x, enemy.getPosition().getY());
     }
 }
