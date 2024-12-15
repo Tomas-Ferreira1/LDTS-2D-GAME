@@ -90,6 +90,7 @@ public class LanternaGUI implements GUI{
         if (keyStroke.getKeyType() == KeyType.ArrowRight) return Action.RIGHT;
         if (keyStroke.getKeyType() == KeyType.ArrowDown) return Action.DOWN;
         if (keyStroke.getKeyType() == KeyType.ArrowLeft) return Action.LEFT;
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == ' ') return Action.PASS;
 
         if (keyStroke.getKeyType() == KeyType.Enter) return Action.SELECT;
 

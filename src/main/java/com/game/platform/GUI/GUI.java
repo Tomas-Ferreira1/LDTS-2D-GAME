@@ -17,7 +17,7 @@ public interface GUI {
 
     void drawText(Position position, String s, String hashtag);
 
-    enum Action {UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT}
+    enum Action {UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT, PASS}
 
     Action getAction() throws IOException;
 

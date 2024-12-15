@@ -3,7 +3,9 @@ package com.game.platform.controller.game;
 import com.game.platform.Application;
 import com.game.platform.GUI.GUI;
 import com.game.platform.model.Arena.Arena;
+import com.game.platform.model.elements.CollisionBox;
 import com.game.platform.model.elements.Position;
+import com.game.platform.model.elements.fixed.background.Portal;
 import com.game.platform.model.elements.player.Player;
 import com.game.platform.model.elements.player.GroundState;
 import com.game.platform.model.elements.player.JumpingState;
@@ -37,6 +39,17 @@ public class PlayerController extends GameController {
 
         if(player.getCurrentState() == null){
             player.setState(new GroundState(player));
+        }
+
+        if (action == GUI.Action.PASS) {
+            CollisionBox playerCollisionBox = player.getCollisionBox();
+
+            for (Portal portal : getModel().getPortals()) {
+                if (playerCollisionBox.collidesWith(portal.getCollisionBox())) {
+                    System.out.println("Jogador está no portal!");
+                    break;
+                }
+            }
         }
 
     }

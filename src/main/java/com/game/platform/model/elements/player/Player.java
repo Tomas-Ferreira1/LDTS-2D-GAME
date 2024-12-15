@@ -32,11 +32,12 @@ public class Player extends Element {
 
     public Player(int x, int y, int width, int height, Arena arena) throws IOException {
         super(x, y, width, height);
-        this.velocity = new Vector(0.4,0);
+        this.velocity = new Vector(0,0);
         this.maxVelocity = new Vector(3,3);
         this.accelaration = new Vector(0.8,3);
         this.arena = arena;
         this.currentState = new GroundState(this);
+        this.isFacingRight = true;
     }
 
     public Arena getArena() {

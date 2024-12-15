@@ -5,6 +5,7 @@ import com.game.platform.model.elements.enemies.FlyMonster;
 import com.game.platform.model.elements.enemies.Monster;
 import com.game.platform.model.elements.fixed.background.Background;
 import com.game.platform.model.elements.fixed.background.Cloud;
+import com.game.platform.model.elements.fixed.background.Portal;
 import com.game.platform.model.elements.fixed.background.Tree;
 import com.game.platform.model.elements.fixed.collectable.Coin;
 import com.game.platform.model.elements.fixed.collectable.Collectable;
@@ -130,6 +131,7 @@ public class LoadMapArena extends ArenaFactory {
             for (x = 0; x < line.length(); x++) {
                 if (line.charAt(x) == 'A') backgrounds.add(new Tree(x, y, 10, 10));
                 if (line.charAt(x) == 'N') backgrounds.add(new Cloud(x, y, 15, 6));
+                if (line.charAt(x) == 'K') backgrounds.add(new Portal(x, y, 10, 10));
             }
         }
 

@@ -4,12 +4,15 @@ import com.game.platform.model.elements.CollisionBox;
 import com.game.platform.model.elements.enemies.Enemy;
 import com.game.platform.model.elements.fixed.Fixed;
 import com.game.platform.model.elements.fixed.background.Background;
+import com.game.platform.model.elements.fixed.background.Portal;
 import com.game.platform.model.elements.fixed.collectable.Coin;
 import com.game.platform.model.elements.fixed.collectable.Collectable;
 import com.game.platform.model.elements.fixed.collectable.Flag;
 import com.game.platform.model.elements.fixed.collectable.Shield;
 import com.game.platform.model.elements.player.Player;
 import com.game.platform.model.elements.fixed.walls.Walls;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class Arena {
@@ -174,5 +177,15 @@ public class Arena {
         collectables.removeIf(collectable -> collectable.getCollisionBox().collidesWith(collisionBox));
     }
 
+
+    public Portal[] getPortals() {
+        List<Portal> portals = new ArrayList<>();
+        for (Background background : backgrounds) {
+            if (background instanceof Portal) {
+                portals.add((Portal) background);
+            }
+        }
+        return portals.toArray(new Portal[0]);
+    }
 
 }
