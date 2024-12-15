@@ -3,6 +3,7 @@ package com.game.platform.model.Arena;
 import com.game.platform.model.elements.CollisionBox;
 import com.game.platform.model.elements.enemies.Enemy;
 import com.game.platform.model.elements.fixed.Fixed;
+import com.game.platform.model.elements.fixed.background.Background;
 import com.game.platform.model.elements.fixed.collectable.Coin;
 import com.game.platform.model.elements.fixed.collectable.Collectable;
 import com.game.platform.model.elements.fixed.collectable.Shield;
@@ -22,6 +23,7 @@ public class Arena {
     private List<Enemy> enemies;
     private List<Walls> walls;
     private List<Collectable> collectables;
+    private List<Background> backgrounds;
     private List<Collectable> shields;
 
     public Arena(int width, int height) {
@@ -29,6 +31,14 @@ public class Arena {
         this.height = height;
         this.gravity = 0.25;
         this.friction = 0.75;
+    }
+
+    public List<Background> getBackgrounds() {
+        return backgrounds;
+    }
+
+    public void setBackgrounds(List<Background> backgrounds) {
+        this.backgrounds = backgrounds;
     }
 
     public double getGravity() {

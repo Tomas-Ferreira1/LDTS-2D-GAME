@@ -2,6 +2,7 @@ package com.game.platform.model.Arena;
 
 import com.game.platform.model.elements.CollisionBox;
 import com.game.platform.model.elements.enemies.Enemy;
+import com.game.platform.model.elements.fixed.background.Background;
 import com.game.platform.model.elements.fixed.collectable.Coin;
 import com.game.platform.model.elements.fixed.collectable.Collectable;
 import com.game.platform.model.elements.player.Player;
@@ -20,6 +21,8 @@ public abstract class ArenaFactory {
 
     protected abstract List<Collectable> createCollectables() throws IOException;
 
+    protected abstract List<Background> createBackgrounds() throws IOException;
+
     protected abstract List<Enemy> createEnemies() throws IOException;
 
     protected abstract Player createPlayer(Arena arena) throws IOException;
@@ -31,6 +34,7 @@ public abstract class ArenaFactory {
         arena.setEnemies(createEnemies());
         arena.setWalls(createWalls());
         arena.setCollectables(createCollectables());
+        arena.setBackgrounds(createBackgrounds());
 
         Player player = createPlayer(arena);
         arena.setPlayer(player);

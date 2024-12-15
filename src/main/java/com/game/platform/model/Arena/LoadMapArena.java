@@ -3,6 +3,9 @@ package com.game.platform.model.Arena;
 import com.game.platform.model.elements.enemies.Enemy;
 import com.game.platform.model.elements.enemies.FlyMonster;
 import com.game.platform.model.elements.enemies.Monster;
+import com.game.platform.model.elements.fixed.background.Background;
+import com.game.platform.model.elements.fixed.background.Cloud;
+import com.game.platform.model.elements.fixed.background.Tree;
 import com.game.platform.model.elements.fixed.collectable.Coin;
 import com.game.platform.model.elements.fixed.collectable.Collectable;
 import com.game.platform.model.elements.fixed.collectable.Shield;
@@ -112,5 +115,22 @@ public class LoadMapArena extends ArenaFactory {
                 if (line.charAt(x) == 'P') return new Player(x, y, 7, 8, arena);
         }
         return null;
+    }
+
+    @Override
+    protected List<Background> createBackgrounds() throws IOException {
+
+        List<Background> backgrounds = new ArrayList<>();
+
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);
+            int x;
+            for (x = 0; x < line.length(); x++) {
+                if (line.charAt(x) == 'A') backgrounds.add(new Tree(x, y, 10, 10));
+                if (line.charAt(x) == 'N') backgrounds.add(new Cloud(x, y, 15, 6));
+            }
+        }
+
+        return backgrounds;
     }
 }
