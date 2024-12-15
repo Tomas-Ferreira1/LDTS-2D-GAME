@@ -9,26 +9,47 @@ import java.util.Arrays;
 import java.util.List;
 
 public class PlayerView implements ElementView<Player> {
-    private Sprite idleSprite;
-    private Sprite walkingSprite;
-    private Sprite runningSprite;
-    private Sprite jumpingSprite;
-    private Sprite fallingSprite;
+    private Sprite idleSpriteRight;
+    private Sprite walkingSpriteRight;
+    private Sprite runningSpriteRight;
+    private Sprite jumpingSpriteRight;
+    private Sprite fallingSpriteRight;
+    private Sprite idleSpriteLeft;
+    private Sprite walkingSpriteLeft;
+    private Sprite runningSpriteLeft;
+    private Sprite jumpingSpriteLeft;
+    private Sprite fallingSpriteLeft;
 
     public PlayerView() throws IOException {
-        // Carregar sprites para animação de idle, andar, correr, pular e cair
-        this.idleSprite = new Sprite(Arrays.asList(
+        this.idleSpriteLeft = new Sprite(Arrays.asList(
+                "src/main/resources/Sprites/Player/player-left.png"
+        ));
+        this.walkingSpriteLeft = new Sprite(Arrays.asList(
+                "src/main/resources/Sprites/Player/player-left.png"
+        ));
+        this.runningSpriteLeft = new Sprite(Arrays.asList(
+                "src/main/resources/Sprites/Player/left-run.png"
+        ));
+        this.jumpingSpriteLeft = new Sprite(Arrays.asList(
+                "src/main/resources/Sprites/Player/player-jump-left.png"
+        ));
+        this.fallingSpriteLeft = new Sprite(Arrays.asList(
+                "src/main/resources/Sprites/Player/player-jump-right.png"
+        ));
+        this.idleSpriteRight = new Sprite(Arrays.asList(
                 "src/main/resources/Sprites/Player/player.png"
         ));
-        this.runningSprite = new Sprite(Arrays.asList(
-                "src/main/resources/Sprites/Player/player.png",
+        this.runningSpriteRight = new Sprite(Arrays.asList(
                 "src/main/resources/Sprites/Player/right-run.png"
         ));
-        this.jumpingSprite = new Sprite(Arrays.asList(
-                "src/main/resources/Sprites/Player/player-jump.png"
+        this.walkingSpriteRight = new Sprite(Arrays.asList(
+                "src/main/resources/Sprites/Player/player.png"
         ));
-        this.fallingSprite = new Sprite(Arrays.asList(
-                "src/main/resources/Sprites/Player/player-jump.png"
+        this.jumpingSpriteRight = new Sprite(Arrays.asList(
+                "src/main/resources/Sprites/Player/player-jump-right.png"
+        ));
+        this.fallingSpriteRight = new Sprite(Arrays.asList(
+                "src/main/resources/Sprites/Player/player-jump-right.png"
         ));
 
     }
@@ -38,25 +59,24 @@ public class PlayerView implements ElementView<Player> {
         // Selecionar o sprite correto baseado na animação
         Sprite currentSprite;
         long frameCount = System.currentTimeMillis(); // Contagem de quadros usando o tempo
-        switch (player.getAnimation()) {
-            case "jumping":
-                currentSprite = jumpingSprite;
-                break;
-            case "falling":
-                currentSprite = fallingSprite;
-                break;
-            case "running":
-                currentSprite = runningSprite;
-                break;
-            case "walking":
-                currentSprite = walkingSprite;
-                break;
-            default:
-                currentSprite = idleSprite;
-                break;
+        if (player.isFacingRight()) {
+            currentSprite = switch (player.getAnimation()) {
+                case "jumping" -> jumpingSpriteRight;
+                case "falling" -> fallingSpriteRight;
+                case "running" -> runningSpriteRight;
+                case "walking" -> walkingSpriteRight;
+                default -> idleSpriteRight;
+            };
+            currentSprite.draw(gui.getTextGraphics(), player.getPosition().getX(), player.getPosition().getY(), frameCount);
+        } else {
+            currentSprite = switch (player.getAnimation()) {
+                case "jumping" -> jumpingSpriteLeft;
+                case "falling" -> fallingSpriteLeft;
+                case "running" -> runningSpriteLeft;
+                case "walking" -> walkingSpriteLeft;
+                default -> idleSpriteLeft;
+            };
+            currentSprite.draw(gui.getTextGraphics(), player.getPosition().getX(), player.getPosition().getY(), frameCount);
         }
-
-        // Desenha o sprite na tela, iterando os quadros
-        currentSprite.draw(gui.getTextGraphics(), player.getPosition().getX(), player.getPosition().getY(), frameCount);
     }
 }
