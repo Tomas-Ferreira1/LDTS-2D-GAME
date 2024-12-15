@@ -21,7 +21,7 @@ public class ArenaController extends GameController{
 
     @Override
     public void step(Application application, GUI.Action action, long time) throws IOException {
-        if(action == GUI.Action.QUIT || getModel().getPlayer().getLives() == 0){
+        if(action == GUI.Action.QUIT || getModel().getPlayer().getLives() == 0 || getModel().getPlayer().isFinal()){
             application.setState(new MenuState(new Menu()));
         }
         else{

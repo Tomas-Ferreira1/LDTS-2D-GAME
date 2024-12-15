@@ -115,7 +115,7 @@ public abstract class PlayerState {
             } else if (collectable instanceof Shield) {
                 player.increaseLives();
             } else if (collectable instanceof Flag) {
-
+                player.putIsFinal();
             }
             collectable.collect();
             arena.removeCollectable(box);
