@@ -3,12 +3,14 @@ package com.game.platform.controller.game;
 import com.game.platform.Application;
 import com.game.platform.GUI.GUI;
 import com.game.platform.model.Arena.Arena;
+import com.game.platform.model.Arena.LoadMapArena;
 import com.game.platform.model.elements.CollisionBox;
 import com.game.platform.model.elements.Position;
 import com.game.platform.model.elements.fixed.background.Portal;
 import com.game.platform.model.elements.player.Player;
 import com.game.platform.model.elements.player.GroundState;
 import com.game.platform.model.elements.player.JumpingState;
+import com.game.platform.states.GameState;
 
 import java.io.IOException;
 
@@ -46,7 +48,7 @@ public class PlayerController extends GameController {
 
             for (Portal portal : getModel().getPortals()) {
                 if (playerCollisionBox.collidesWith(portal.getCollisionBox())) {
-                    System.out.println("Jogador está no portal!");
+                    application.increaseMap();
                     break;
                 }
             }

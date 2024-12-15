@@ -3,7 +3,9 @@ package com.game.platform;
 import com.game.platform.GUI.LanternaGUI;
 import com.game.platform.Sound.BackgroundMusic;
 import com.game.platform.Sound.SoundLoader;
+import com.game.platform.model.Arena.LoadMapArena;
 import com.game.platform.model.Menu.Menu;
+import com.game.platform.states.GameState;
 import com.game.platform.states.MenuState;
 import com.game.platform.states.State;
 
@@ -18,6 +20,7 @@ public class Application {
     private final LanternaGUI lanternaGUI;
     private final BackgroundMusic backgroundMusic;
     private State state;
+    private int map;
 
     public Application() throws Exception {
         this.lanternaGUI = new LanternaGUI(150,40);
@@ -54,6 +57,7 @@ public class Application {
         } else {
             System.out.println("Error: MASTER_GAIN control not supported!");
         }
+        this.map = 1;
     }
 
     public static void main(String[] args) throws Exception {
@@ -79,6 +83,15 @@ public class Application {
             }
         }
         lanternaGUI.close();
+    }
+
+    public void increaseMap() throws IOException {
+        this.map++;
+        this.setState(new GameState(new LoadMapArena(map).criarArena()));
+    }
+
+    public void resetMap(){
+        this.map = 1;
     }
 
     public void setState(State state) {

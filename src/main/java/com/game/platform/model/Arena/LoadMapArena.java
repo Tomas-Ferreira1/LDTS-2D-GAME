@@ -26,18 +26,27 @@ import java.util.List;
 
 public class LoadMapArena extends ArenaFactory {
 
-    private final int map;
+    private int map;
     private final List<String> lines;
 
     public LoadMapArena(int map) throws IOException {
         this.map = map;
 
-        URL resource = LoadMapArena.class.getResource("/Maps/map2.txt");
+        String mapFile = "/Maps/map" + map + ".txt";
+        URL resource = LoadMapArena.class.getResource(mapFile);
         System.out.println(resource);
         assert resource != null;
         BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
 
         lines = readLines(br);
+    }
+
+    public void increaseMap(){
+        this.map++;
+    }
+
+    public int getMap() {
+        return map;
     }
 
     private List<String> readLines(BufferedReader br) throws IOException {
