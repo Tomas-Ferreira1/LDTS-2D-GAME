@@ -25,7 +25,7 @@ public class Application {
 
         // Verificação do caminho do arquivo de áudio
 
-        URL audioFile = getClass().getClassLoader().getResource("Music/demo.wav");
+        URL audioFile = getClass().getClassLoader().getResource("Music/musicadefundo.wav");
         if (audioFile == null) {
             System.out.println("Audio file not found!");
             throw new Exception("Audio file not found!");
