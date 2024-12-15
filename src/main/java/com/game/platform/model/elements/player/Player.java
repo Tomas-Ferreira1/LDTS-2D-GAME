@@ -16,6 +16,7 @@ public class Player extends Element {
     private final Vector maxVelocity;
     private final Vector accelaration;
     private boolean isFacingRight;
+    private boolean isFinal;
     private Arena arena;
 
 
@@ -25,6 +26,7 @@ public class Player extends Element {
         this.maxVelocity = new Vector(2,3);
         this.accelaration = new Vector(1,3);
         this.isFacingRight = true;
+        this.isFinal = false;
         this.currentState = new GroundState(this);
     }
 
@@ -103,6 +105,10 @@ public class Player extends Element {
     public boolean isFacingRight() {
         return isFacingRight;
     }
+
+    public boolean isFinal() { return isFinal;}
+
+    public boolean putIsFinal() { return this.isFinal = true;}
 
     public void putFacingRight(boolean isFacingRight){
         this.isFacingRight = isFacingRight;

@@ -6,6 +6,7 @@ import com.game.platform.model.elements.fixed.Fixed;
 import com.game.platform.model.elements.fixed.background.Background;
 import com.game.platform.model.elements.fixed.collectable.Coin;
 import com.game.platform.model.elements.fixed.collectable.Collectable;
+import com.game.platform.model.elements.fixed.collectable.Flag;
 import com.game.platform.model.elements.fixed.collectable.Shield;
 import com.game.platform.model.elements.player.Player;
 import com.game.platform.model.elements.fixed.walls.Walls;
@@ -25,6 +26,7 @@ public class Arena {
     private List<Collectable> collectables;
     private List<Background> backgrounds;
     private List<Collectable> shields;
+    private Flag flag;
 
     public Arena(int width, int height) {
         this.width = width;
@@ -117,6 +119,10 @@ public class Arena {
                 return true;
         }
         return false;
+    }
+
+    public boolean isFlag(CollisionBox collisionBox){
+        return flag.getCollisionBox().collidesWith(collisionBox);
     }
 
     public int getNumber_collected() {

@@ -8,6 +8,7 @@ import com.game.platform.model.elements.fixed.background.Cloud;
 import com.game.platform.model.elements.fixed.background.Tree;
 import com.game.platform.model.elements.fixed.collectable.Coin;
 import com.game.platform.model.elements.fixed.collectable.Collectable;
+import com.game.platform.model.elements.fixed.collectable.Flag;
 import com.game.platform.model.elements.fixed.collectable.Shield;
 import com.game.platform.model.elements.fixed.walls.Floor;
 import com.game.platform.model.elements.fixed.walls.Grass;
@@ -84,6 +85,7 @@ public class LoadMapArena extends ArenaFactory {
             for (int x = 0; x < line.length(); x++) {
                 if (line.charAt(x) == 'C') collectables.add(new Coin(x, y, 2, 2));
                 if (line.charAt(x) == 'S') collectables.add(new Shield(x, y, 4, 4));
+                if (line.charAt(x) == 'B') collectables.add(new Flag(x, y, 6, 6));
             }
         }
 

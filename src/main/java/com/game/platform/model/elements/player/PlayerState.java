@@ -1,12 +1,15 @@
 package com.game.platform.model.elements.player;
 
 import com.game.platform.model.Arena.Arena;
+import com.game.platform.model.Menu.Menu;
 import com.game.platform.model.elements.CollisionBox;
 import com.game.platform.model.elements.Position;
 import com.game.platform.model.elements.Vector;
 import com.game.platform.model.elements.fixed.collectable.Coin;
 import com.game.platform.model.elements.fixed.collectable.Collectable;
+import com.game.platform.model.elements.fixed.collectable.Flag;
 import com.game.platform.model.elements.fixed.collectable.Shield;
+import com.game.platform.states.MenuState;
 
 public abstract class PlayerState {
     private Player player;
@@ -111,6 +114,8 @@ public abstract class PlayerState {
                 arena.plus_number_collected();
             } else if (collectable instanceof Shield) {
                 player.increaseLives();
+            } else if (collectable instanceof Flag) {
+                player.putIsFinal();
             }
             collectable.collect();
             arena.removeCollectable(box);
