@@ -5,6 +5,7 @@ import com.game.platform.model.elements.enemies.Enemy;
 import com.game.platform.model.elements.fixed.Fixed;
 import com.game.platform.model.elements.fixed.collectable.Coin;
 import com.game.platform.model.elements.fixed.collectable.Collectable;
+import com.game.platform.model.elements.fixed.collectable.Shield;
 import com.game.platform.model.elements.player.Player;
 import com.game.platform.model.elements.fixed.walls.Walls;
 import java.util.List;
@@ -21,6 +22,7 @@ public class Arena {
     private List<Enemy> enemies;
     private List<Walls> walls;
     private List<Collectable> collectables;
+    private List<Collectable> shields;
 
     public Arena(int width, int height) {
         this.width = width;
@@ -98,6 +100,14 @@ public class Arena {
         return false;
     }
 
+    public boolean isShield(CollisionBox collisionBox){
+        for (Collectable shield : shields) {
+            if (shield.getCollisionBox().collidesWith(collisionBox))
+                return true;
+        }
+        return false;
+    }
+
     public int getNumber_collected() {
         return number_collected;
     }
@@ -118,6 +128,17 @@ public class Arena {
 
     public void collect(CollisionBox collisionBox) {
         collectables.removeIf(collectable -> {
+            if (collectable.getCollisionBox().collidesWith(collisionBox)) {
+                collectable.collect();
+                plus_number_collected();
+                return true;
+            }
+            return false;
+        });
+    }
+
+    public void erase(CollisionBox collisionBox) {
+        shields.removeIf(collectable -> {
             if (collectable.getCollisionBox().collidesWith(collisionBox)) {
                 collectable.collect();
                 plus_number_collected();
