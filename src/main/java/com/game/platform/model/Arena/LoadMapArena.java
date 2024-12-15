@@ -1,6 +1,7 @@
 package com.game.platform.model.Arena;
 
 import com.game.platform.model.elements.enemies.Enemy;
+import com.game.platform.model.elements.enemies.FlyMonster;
 import com.game.platform.model.elements.enemies.Monster;
 import com.game.platform.model.elements.fixed.collectable.Coin;
 import com.game.platform.model.elements.fixed.collectable.Collectable;
@@ -90,8 +91,11 @@ public class LoadMapArena extends ArenaFactory {
 
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
-            for (int x = 0; x < line.length(); x++)
-                if (line.charAt(x) == 'M') enemies.add(new Monster(x,y, 6, 4));
+            int x;
+            for (x = 0; x < line.length(); x++) {
+                if (line.charAt(x) == 'M') enemies.add(new Monster(x, y, 6, 4));
+                if (line.charAt(x) == 'F') enemies.add(new FlyMonster(x, y, 6, 6));
+            }
         }
 
         return enemies;
