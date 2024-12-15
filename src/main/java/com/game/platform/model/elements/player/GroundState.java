@@ -29,20 +29,12 @@ public class GroundState extends PlayerState {
 
     @Override
     public PlayerState getNextState() {
-        /*if (getPlayer().getArena().isPlayerDying())
-            return new DeadState(getPlayer(), 50);*/
         if (!getPlayer().isOnGround())
             return getNextOnAirState();
 
-        /*if (Math.abs(getPlayer().getVelocity().x()) >= WalkingState.MIN_VELOCITY)
-            return new WalkingState(getPlayer());*/
+        if (Math.abs(getPlayer().getVelocity().x()) >= WalkingState.MIN_VELOCITY)
+            return new WalkingState(getPlayer());
         return this;
     }
 
-    /*@Override
-    public void handle(Player player, Arena arena) {
-        if (player.isJumping()) {
-            player.setState(new JumpingState());
-        }
-    }*/
 }

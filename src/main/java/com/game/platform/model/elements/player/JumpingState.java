@@ -29,20 +29,4 @@ public class JumpingState extends PlayerState {
             return new FallingState(getPlayer());
         return this;
     }
-
-    /*@Override
-    public void handle(Player player, Arena arena) {
-        // Verificar se o jogador ainda está subindo
-        if (isAscending) {
-            player.getPosition().setY((int) (player.getPosition().getY() + velocityY));
-
-            // Quando a velocidade de subida for zero ou positiva, o jogador começa a descer (se atingiu altura máxima)
-            if (velocityY >= 0) {
-                isAscending = false;  // O jogador começa a descer
-                player.setState(new FallingState());
-            } else {
-                velocityY = velocityY + GRAVITY;  // Aceleração devido à gravidade, a velocidade de subida diminui
-            }
-        }
-    }*/
 }

@@ -3,6 +3,7 @@ package com.game.platform.model.Arena;
 import com.game.platform.model.elements.CollisionBox;
 import com.game.platform.model.elements.enemies.Enemy;
 import com.game.platform.model.elements.fixed.Fixed;
+import com.game.platform.model.elements.fixed.background.Background;
 import com.game.platform.model.elements.fixed.collectable.Coin;
 import com.game.platform.model.elements.fixed.collectable.Collectable;
 import com.game.platform.model.elements.fixed.collectable.Shield;
@@ -22,6 +23,7 @@ public class Arena {
     private List<Enemy> enemies;
     private List<Walls> walls;
     private List<Collectable> collectables;
+    private List<Background> backgrounds;
     private List<Collectable> shields;
 
     public Arena(int width, int height) {
@@ -29,6 +31,14 @@ public class Arena {
         this.height = height;
         this.gravity = 0.25;
         this.friction = 0.75;
+    }
+
+    public List<Background> getBackgrounds() {
+        return backgrounds;
+    }
+
+    public void setBackgrounds(List<Background> backgrounds) {
+        this.backgrounds = backgrounds;
     }
 
     public double getGravity() {
@@ -100,6 +110,7 @@ public class Arena {
         return false;
     }
 
+    //Não é usada
     public boolean isShield(CollisionBox collisionBox){
         for (Collectable shield : shields) {
             if (shield.getCollisionBox().collidesWith(collisionBox))
@@ -120,12 +131,7 @@ public class Arena {
         setNumber_collected(getNumber_collected() + 1);
     }
 
-    /*public void update() {
-        if (player != null) {
-            player.update(this);
-        }
-    }*/
-
+    //Não é usado
     public void collect(CollisionBox collisionBox) {
         collectables.removeIf(collectable -> {
             if (collectable.getCollisionBox().collidesWith(collisionBox)) {
@@ -137,6 +143,7 @@ public class Arena {
         });
     }
 
+    //Não é usado
     public void erase(CollisionBox collisionBox) {
         shields.removeIf(collectable -> {
             if (collectable.getCollisionBox().collidesWith(collisionBox)) {
@@ -147,5 +154,19 @@ public class Arena {
             return false;
         });
     }
+
+    public Collectable getCollectableAt(CollisionBox collisionBox) {
+        for (Collectable collectable : collectables) {
+            if (collectable.getCollisionBox().collidesWith(collisionBox)) {
+                return collectable;
+            }
+        }
+        return null;
+    }
+
+    public void removeCollectable(CollisionBox collisionBox) {
+        collectables.removeIf(collectable -> collectable.getCollisionBox().collidesWith(collisionBox));
+    }
+
 
 }
