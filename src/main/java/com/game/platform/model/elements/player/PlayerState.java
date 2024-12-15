@@ -4,6 +4,9 @@ import com.game.platform.model.Arena.Arena;
 import com.game.platform.model.elements.CollisionBox;
 import com.game.platform.model.elements.Position;
 import com.game.platform.model.elements.Vector;
+import com.game.platform.model.elements.fixed.collectable.Coin;
+import com.game.platform.model.elements.fixed.collectable.Collectable;
+import com.game.platform.model.elements.fixed.collectable.Shield;
 
 public abstract class PlayerState {
     private Player player;
@@ -40,8 +43,7 @@ public abstract class PlayerState {
 
         CollisionBox playerBox = player.getCollisionBox();
 
-        // Gerir colisões verticais (cima/baixo)
-        while (vy > 0) { // A descer
+        while (vy > 0) { // Down
             CollisionBox boxBelow = new CollisionBox(
                     new Position((int) x, (int) (y + vy)),
                     playerBox.getWidth(),
@@ -50,11 +52,12 @@ public abstract class PlayerState {
             if (!arena.isEmpty(boxBelow)) {
                 vy = Math.max(vy - 1, 0);
             } else {
+                handleCollision(boxBelow, arena);
                 break;
             }
         }
 
-        while (vy < 0) { // A subir
+        while (vy < 0) { // Up
             CollisionBox boxAbove = new CollisionBox(
                     new Position((int) x, (int) (y + vy)),
                     playerBox.getWidth(),
@@ -63,12 +66,12 @@ public abstract class PlayerState {
             if (!arena.isEmpty(boxAbove)) {
                 vy = Math.min(vy + 1, 0);
             } else {
+                handleCollision(boxAbove, arena);
                 break;
             }
         }
 
-        // Gerir colisões horizontais (esquerda/direita)
-        while (vx > 0) { // A mover para a direita
+        while (vx > 0) { // Right
             CollisionBox boxRight = new CollisionBox(
                     new Position((int) (x + vx), (int) y),
                     playerBox.getWidth(),
@@ -77,11 +80,12 @@ public abstract class PlayerState {
             if (!arena.isEmpty(boxRight)) {
                 vx = Math.max(vx - 1, 0);
             } else {
+                handleCollision(boxRight, arena);
                 break;
             }
         }
 
-        while (vx < 0) { // A mover para a esquerda
+        while (vx < 0) { // Left
             CollisionBox boxLeft = new CollisionBox(
                     new Position((int) (x + vx), (int) y),
                     playerBox.getWidth(),
@@ -90,11 +94,27 @@ public abstract class PlayerState {
             if (!arena.isEmpty(boxLeft)) {
                 vx = Math.min(vx + 1, 0);
             } else {
+                handleCollision(boxLeft, arena);
                 break;
             }
         }
 
         return new Vector(vx, vy);
+    }
+
+    private void handleCollision(CollisionBox box, Arena arena) {
+        if (arena.isEnemy(box)) {
+            player.decreaseLives();
+        } else if (arena.isCollectable(box)) {
+            Collectable collectable = arena.getCollectableAt(box);
+            if (collectable instanceof Coin) {
+                arena.plus_number_collected();
+            } else if (collectable instanceof Shield) {
+                player.increaseLives();
+            }
+            collectable.collect();
+            arena.removeCollectable(box);
+        }
     }
 
 
@@ -109,8 +129,8 @@ public abstract class PlayerState {
     protected PlayerState getNextGroundState() {
         if (Math.abs(getPlayer().getVelocity().x()) >= RunningState.MIN_VELOCITY)
             return new RunningState(getPlayer());
-        /*if (Math.abs(getPlayer().getVelocity().x()) >= WalkingState.MIN_VELOCITY)
-            return new WalkingState(getPlayer());*/
+        if (Math.abs(getPlayer().getVelocity().x()) >= WalkingState.MIN_VELOCITY)
+            return new WalkingState(getPlayer());
         return new GroundState(getPlayer());
     }
 

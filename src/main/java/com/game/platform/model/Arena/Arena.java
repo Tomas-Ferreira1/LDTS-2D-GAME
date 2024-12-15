@@ -100,6 +100,7 @@ public class Arena {
         return false;
     }
 
+    //Não é usada
     public boolean isShield(CollisionBox collisionBox){
         for (Collectable shield : shields) {
             if (shield.getCollisionBox().collidesWith(collisionBox))
@@ -120,12 +121,7 @@ public class Arena {
         setNumber_collected(getNumber_collected() + 1);
     }
 
-    /*public void update() {
-        if (player != null) {
-            player.update(this);
-        }
-    }*/
-
+    //Não é usado
     public void collect(CollisionBox collisionBox) {
         collectables.removeIf(collectable -> {
             if (collectable.getCollisionBox().collidesWith(collisionBox)) {
@@ -137,6 +133,7 @@ public class Arena {
         });
     }
 
+    //Não é usado
     public void erase(CollisionBox collisionBox) {
         shields.removeIf(collectable -> {
             if (collectable.getCollisionBox().collidesWith(collisionBox)) {
@@ -147,5 +144,19 @@ public class Arena {
             return false;
         });
     }
+
+    public Collectable getCollectableAt(CollisionBox collisionBox) {
+        for (Collectable collectable : collectables) {
+            if (collectable.getCollisionBox().collidesWith(collisionBox)) {
+                return collectable;
+            }
+        }
+        return null;
+    }
+
+    public void removeCollectable(CollisionBox collisionBox) {
+        collectables.removeIf(collectable -> collectable.getCollisionBox().collidesWith(collisionBox));
+    }
+
 
 }

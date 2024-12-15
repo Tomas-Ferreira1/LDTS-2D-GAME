@@ -31,24 +31,4 @@ public class FallingState extends PlayerState {
             return getNextGroundState();
         return this;
     }
-
-    /*@Override
-    public void handle(Player player, Arena arena) {
-        // Atualiza a posição Y do jogador com a gravidade
-        Position currentPos = player.getPosition();
-        Position newPos = currentPos.goDown();  // Move para baixo no eixo Y
-
-        // Cria a colisão na nova posição do jogador
-        CollisionBox newCollisionBox = new CollisionBox(newPos, player.getCollisionBox().getWidth(), player.getCollisionBox().getHeight());
-
-        // Verifica se a nova posição está livre (sem colisão com obstáculos, como o chão ou paredes)
-        if (arena.isEmpty(newCollisionBox)) {
-            // Se a posição estiver livre, o jogador pode continuar caindo
-            player.setPosition(newPos);
-        } else {
-            // Se houver uma colisão (por exemplo, o jogador atingiu o chão ou uma plataforma), o jogador para de cair
-            player.setState(new GroundState());
-            player.getPosition().setY(currentPos.getY());  // Posiciona o jogador no "chão"
-        }
-    }*/
 }

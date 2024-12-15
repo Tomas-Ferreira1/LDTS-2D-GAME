@@ -23,16 +23,16 @@ public class Player extends Element {
         super(x, y);
         this.velocity = new Vector(0,0);
         this.maxVelocity = new Vector(2,3);
-        this.accelaration = new Vector(0.5,3);
+        this.accelaration = new Vector(1,3);
         this.isFacingRight = true;
         this.currentState = new GroundState(this);
     }
 
     public Player(int x, int y, int width, int height, Arena arena) throws IOException {
         super(x, y, width, height);
-        this.velocity = new Vector(0,0);
+        this.velocity = new Vector(0.4,0);
         this.maxVelocity = new Vector(3,3);
-        this.accelaration = new Vector(0.5,3);
+        this.accelaration = new Vector(0.8,3);
         this.arena = arena;
         this.currentState = new GroundState(this);
     }
@@ -69,6 +69,7 @@ public class Player extends Element {
         return currentState;
     }
 
+    //Não é usado
     public void move(Position newPosition, Arena arena) {
         CollisionBox newCollisionBox = new CollisionBox(
                 newPosition,
