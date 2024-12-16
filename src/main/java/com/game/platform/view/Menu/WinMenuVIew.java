@@ -31,19 +31,19 @@ public class WinMenuVIew extends View<WinMenu> {
 
     @Override
     public void drawElements(GUI gui) {
-        winSprite.draw(gui.getTextGraphics(), 80, 5, System.currentTimeMillis());
+        winSprite.draw(gui.getTextGraphics(), 120, 10, System.currentTimeMillis());
 
-        startSprite.draw(gui.getTextGraphics(), 12, 27, System.currentTimeMillis());
+        startSprite.draw(gui.getTextGraphics(), 12, 20, System.currentTimeMillis());
 
-        exitSprite.draw(gui.getTextGraphics(), 12, 34, System.currentTimeMillis());
+        exitSprite.draw(gui.getTextGraphics(), 12, 27, System.currentTimeMillis());
 
-        playerwinSprite.draw(gui.getTextGraphics(), 50, 10, System.currentTimeMillis());
+        playerwinSprite.draw(gui.getTextGraphics(), 70, 15, System.currentTimeMillis());
 
         for (int i = 0; i < getModel().getNumberEntries(); i++) {
             String[] lines = getModel().getEntry(i).split("\n");
             for (int lineIndex = 0; lineIndex < lines.length; lineIndex++) {
                 String color = getModel().isSelected(i) ? "#FFD700" : "#FFFFFF"; // Amarelo se selecionado, branco caso contrário
-                gui.drawText(new Position(5, 27 + i * 7 + lineIndex), lines[lineIndex], color);
+                gui.drawText(new Position(5, 20 + i * 7 + lineIndex), lines[lineIndex], color);
             }
         }
     }
