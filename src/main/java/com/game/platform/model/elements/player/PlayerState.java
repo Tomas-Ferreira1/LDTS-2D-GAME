@@ -10,6 +10,7 @@ import com.game.platform.model.elements.fixed.collectable.Collectable;
 import com.game.platform.model.elements.fixed.collectable.Flag;
 import com.game.platform.model.elements.fixed.collectable.Shield;
 import com.game.platform.states.MenuState;
+import com.game.platform.Application;
 
 public abstract class PlayerState {
     private Player player;
@@ -107,13 +108,16 @@ public abstract class PlayerState {
 
     private void handleCollision(CollisionBox box, Arena arena) {
         if (arena.isEnemy(box)) {
-            player.decreaseLives();
+            if (!player.isCooldownActive()) {
+                player.decreaseLives();
+            }
         } else if (arena.isFixedEnemy(box)) {
             player.setLives(0);
         } else if (arena.isCollectable(box)) {
             Collectable collectable = arena.getCollectableAt(box);
             if (collectable instanceof Coin) {
                 arena.plus_number_collected();
+                Application.getInstance().updatePlayerStats(arena.getNumber_collected(), player.getLives());
             } else if (collectable instanceof Shield) {
                 player.increaseLives();
             } else if (collectable instanceof Flag) {

@@ -18,6 +18,8 @@ public class Player extends Element {
     private boolean isFacingRight;
     private boolean isFinal;
     private Arena arena;
+    private long lastCollisionTime = 0;
+    private static final long COLLISION_COOLDOWN = 1000;
 
 
     public Player(int x, int y, Arena arena) {
@@ -45,7 +47,15 @@ public class Player extends Element {
     }
 
     public void decreaseLives() {
-        this.lives--;
+        long currentTime = System.currentTimeMillis();
+        if (currentTime - lastCollisionTime >= COLLISION_COOLDOWN) {
+            this.lives--;
+            lastCollisionTime = currentTime;
+        }
+    }
+
+    public boolean isCooldownActive() {
+        return System.currentTimeMillis() - lastCollisionTime < COLLISION_COOLDOWN;
     }
 
     public void increaseLives() {
