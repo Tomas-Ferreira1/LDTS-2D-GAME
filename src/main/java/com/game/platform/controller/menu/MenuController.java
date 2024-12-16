@@ -26,6 +26,7 @@ public class MenuController  extends Controller<Menu> {
                 break;
             case SELECT:
                 if (getModel().isSelectedExit()) application.setState(null);
+                if (getModel().isSelectedHelp()) application.setState(null);
                 if (getModel().isSelectedStart()) application.setState(new GameState(new LoadMapArena(1).criarArena()));
         }
     }

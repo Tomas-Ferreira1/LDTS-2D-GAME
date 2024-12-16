@@ -6,8 +6,10 @@ import com.game.platform.model.Arena.Arena;
 import com.game.platform.view.View;
 import com.game.platform.view.game.GameView;
 
+import java.io.IOException;
+
 public class GameState extends State<Arena> {
-    public GameState(Arena arena){
+    public GameState(Arena arena) throws IOException {
         super(arena);
     }
 

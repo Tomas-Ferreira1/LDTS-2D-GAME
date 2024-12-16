@@ -8,7 +8,7 @@ public class Menu {
     private final List<String> entries;
     private int currentEntry = 0;
 
-    public Menu(){this.entries = Arrays.asList("Start", "Exit");}
+    public Menu(){this.entries = Arrays.asList("██████\n██████\n██████\n██████", "██████\n██████\n██████\n██████", "██████\n██████\n██████\n██████");}
 
     public void nextEntry() {
         currentEntry++;
@@ -31,6 +31,10 @@ public class Menu {
     }
 
     public boolean isSelectedExit() {
+        return isSelected(2);
+    }
+
+    public boolean isSelectedHelp() {
         return isSelected(1);
     }
 

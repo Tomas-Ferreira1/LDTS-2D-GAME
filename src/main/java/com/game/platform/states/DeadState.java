@@ -9,9 +9,11 @@ import com.game.platform.view.Menu.DeadMenuView;
 import com.game.platform.view.Menu.WinMenuVIew;
 import com.game.platform.view.View;
 
+import java.io.IOException;
+
 public class DeadState extends State<DeadMenu> {
 
-    public DeadState(DeadMenu model) {
+    public DeadState(DeadMenu model) throws IOException {
         super(model);
     }
 
