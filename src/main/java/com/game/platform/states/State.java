@@ -12,13 +12,13 @@ public abstract class State<T> {
      private Controller<T> controller;
      private View<T> view;
 
-    public State (T model){
+    public State (T model) throws IOException {
         this.model = model;
         this.view = getView();
         this.controller = getController();
     }
 
-    protected abstract View<T> getView();
+    protected abstract View<T> getView() throws IOException;
 
     protected abstract Controller<T> getController();
 
