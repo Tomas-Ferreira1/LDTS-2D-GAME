@@ -23,6 +23,9 @@ public class GameView extends View<Arena> {
         drawElements(gui, getModel().getCollectables(), new CollectableView());
         gui.drawText(new Position(33, 2), "COINS: " + getModel().getNumber_collected(), "#000000");
         gui.drawText(new Position(142, 2), "LIVES: " + getModel().getPlayer().getLives(), "#000000");
+        if(getModel().getPlayer().isCooldownActive()){
+            gui.drawText(new Position(88, 2), "COOLDOWN", "#000000");
+        }
     }
 
     private <T extends Element> void drawElements(GUI gui, List<T> elements, ElementView<T> viewer) throws IOException {
