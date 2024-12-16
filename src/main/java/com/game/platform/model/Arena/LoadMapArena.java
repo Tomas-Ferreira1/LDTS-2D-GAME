@@ -4,6 +4,7 @@ import com.game.platform.model.elements.enemies.Enemy;
 import com.game.platform.model.elements.enemies.FlyMonster;
 import com.game.platform.model.elements.enemies.Monster;
 import com.game.platform.model.elements.enemies.fixed.Fixed;
+import com.game.platform.model.elements.enemies.fixed.ReverseTrap;
 import com.game.platform.model.elements.enemies.fixed.Trap;
 import com.game.platform.model.elements.fixed.background.Background;
 import com.game.platform.model.elements.fixed.background.Cloud;
@@ -157,10 +158,13 @@ public class LoadMapArena extends ArenaFactory {
             int x;
             for (x = 0; x < line.length(); x++) {
                 if (line.charAt(x) == 'T') enemiesFixed.add(new Trap(x, y, 3, 2));
-
+                if (line.charAt(x) == 'R') enemiesFixed.add(new ReverseTrap(x, y, 3, 2));
             }
         }
 
         return enemiesFixed;
     }
 }
+
+
+
