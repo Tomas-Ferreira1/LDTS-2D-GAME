@@ -3,6 +3,8 @@ package com.game.platform.model.Arena;
 import com.game.platform.model.elements.enemies.Enemy;
 import com.game.platform.model.elements.enemies.FlyMonster;
 import com.game.platform.model.elements.enemies.Monster;
+import com.game.platform.model.elements.enemies.fixed.Fixed;
+import com.game.platform.model.elements.enemies.fixed.Trap;
 import com.game.platform.model.elements.fixed.background.Background;
 import com.game.platform.model.elements.fixed.background.Cloud;
 import com.game.platform.model.elements.fixed.background.Portal;
@@ -13,7 +15,6 @@ import com.game.platform.model.elements.fixed.collectable.Flag;
 import com.game.platform.model.elements.fixed.collectable.Shield;
 import com.game.platform.model.elements.fixed.walls.Floor;
 import com.game.platform.model.elements.fixed.walls.Grass;
-import com.game.platform.model.elements.fixed.walls.Trap;
 import com.game.platform.model.elements.player.Player;
 import com.game.platform.model.elements.fixed.walls.Walls;
 
@@ -79,7 +80,6 @@ public class LoadMapArena extends ArenaFactory {
             for (int x = 0; x < line.length(); x++) {
                 if (line.charAt(x) == '-') walls.add(new Floor(x, y, 1, 1));
                 else if (line.charAt(x) == '_') walls.add(new Grass(x, y, 1, 1));
-                else if (line.charAt(x) == 'T') walls.add(new Trap(x, y, 3, 3));
             }
         }
 
@@ -145,5 +145,22 @@ public class LoadMapArena extends ArenaFactory {
         }
 
         return backgrounds;
+    }
+
+    @Override
+    protected List<Fixed> createEnemiesFixed() throws IOException {
+
+        List<Fixed> enemiesFixed = new ArrayList<>();
+
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);
+            int x;
+            for (x = 0; x < line.length(); x++) {
+                if (line.charAt(x) == 'A') enemiesFixed.add(new Trap(x, y, 3, 2));
+
+            }
+        }
+
+        return enemiesFixed;
     }
 }

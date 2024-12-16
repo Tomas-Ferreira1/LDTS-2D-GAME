@@ -1,12 +1,8 @@
-package com.game.platform.model.elements.fixed.walls;
+package com.game.platform.model.elements.enemies.fixed;
 
 import java.io.IOException;
 
-public class Trap extends Walls{
-
-    public Trap(int x, int y) throws IOException {
-        super(x, y);
-    }
+public class Trap extends Fixed{
 
     public Trap(int x, int y, int width, int height) throws IOException {
         super(x, y, width, height);
