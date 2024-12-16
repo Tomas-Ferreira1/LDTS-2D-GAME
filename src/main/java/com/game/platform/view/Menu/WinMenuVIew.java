@@ -14,9 +14,9 @@ public class WinMenuVIew extends View<WinMenu> {
 
     @Override
     public void drawElements(GUI gui) {
-        gui.drawText(new Position(75, 5), "You Win!!", "#FFFFFF");
+        gui.drawText(new Position(75, 5), "You Win!!", "#000000");
 
         for (int i = 0; i < getModel().getNumberEntries(); i++)
-            gui.drawText(new Position(75, 7 + i), getModel().getEntry(i), getModel().isSelected(i) ? "#FFD700" : "#FFFFFF");
+            gui.drawText(new Position(75, 7 + i), getModel().getEntry(i), getModel().isSelected(i) ? "#FFD700" : "#000000");
     }
 }
