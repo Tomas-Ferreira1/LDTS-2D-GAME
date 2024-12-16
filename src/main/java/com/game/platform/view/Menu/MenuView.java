@@ -12,6 +12,7 @@ import java.util.Collections;
 public class MenuView extends View<Menu> {
 
     private final Sprite logoSprite;
+    private final Sprite menuSprite;
     private final Sprite startSprite;
     private final Sprite exitSprite;
     private final Sprite intructionstSprite;
@@ -20,21 +21,35 @@ public class MenuView extends View<Menu> {
         super(menu);
         String logoPath = "src/main/resources/Sprites/Menu/logo.png";
         this.logoSprite = new Sprite(Collections.singletonList(logoPath));
-        String startPath = "src/main/resources/Sprites/Player/player-jump-right.png";
+        String startPath = "src/main/resources/Sprites/Menu/start.png";
         this.startSprite = new Sprite(Collections.singletonList(startPath));
-        String exitPath = "src/main/resources/Sprites/Player/player-jump-right.png";
+        String exitPath = "src/main/resources/Sprites/Menu/exit.png";
         this.exitSprite = new Sprite(Collections.singletonList(exitPath));
-        String instructionPath = "src/main/resources/Sprites/Player/player-jump-right.png";
+        String instructionPath = "src/main/resources/Sprites/Menu/help.png";
         this.intructionstSprite = new Sprite(Collections.singletonList(instructionPath));
+        String menuPath = "src/main/resources/Sprites/Menu/menu.png";
+        this.menuSprite = new Sprite(Collections.singletonList(menuPath));
     }
 
     @Override
     public void drawElements(GUI gui) {
-        gui.drawText(new Position(75, 5), "Menu", "#FFFFFF");
 
-        logoSprite.draw(gui.getTextGraphics(), 66, 5, System.currentTimeMillis());
+        menuSprite.draw(gui.getTextGraphics(), 12, 6, System.currentTimeMillis());
 
-        for (int i = 0; i < getModel().getNumberEntries(); i++)
-            gui.drawText(new Position(75, 7 + i), getModel().getEntry(i), getModel().isSelected(i) ? "#FFD700" : "#FFFFFF");
+        logoSprite.draw(gui.getTextGraphics(), 100, 15, System.currentTimeMillis());
+
+        startSprite.draw(gui.getTextGraphics(), 12, 20, System.currentTimeMillis());
+
+        intructionstSprite.draw(gui.getTextGraphics(), 12, 27, System.currentTimeMillis());
+
+        exitSprite.draw(gui.getTextGraphics(), 12, 34, System.currentTimeMillis());
+
+        for (int i = 0; i < getModel().getNumberEntries(); i++) {
+            String[] lines = getModel().getEntry(i).split("\n");
+            for (int lineIndex = 0; lineIndex < lines.length; lineIndex++) {
+                String color = getModel().isSelected(i) ? "#FFD700" : "#FFFFFF";
+                gui.drawText(new Position(5, 20 + i * 7 + lineIndex), lines[lineIndex], color);
+            }
+        }
     }
 }
