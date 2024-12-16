@@ -10,11 +10,13 @@ import java.util.List;
 
 public class PlayerView implements ElementView<Player> {
     private Sprite idleSpriteRight;
+    private Sprite idleStaticSpriteRight;
     private Sprite walkingSpriteRight;
     private Sprite runningSpriteRight;
     private Sprite jumpingSpriteRight;
     private Sprite fallingSpriteRight;
     private Sprite idleSpriteLeft;
+    private Sprite idleStaticSpriteLeft;
     private Sprite walkingSpriteLeft;
     private Sprite runningSpriteLeft;
     private Sprite jumpingSpriteLeft;
@@ -24,6 +26,10 @@ public class PlayerView implements ElementView<Player> {
         this.idleSpriteLeft = new Sprite(Arrays.asList(
                 "src/main/resources/Sprites/Player/player-left.png"
         ));
+        this.idleStaticSpriteLeft = new Sprite(Arrays.asList(
+                "src/main/resources/Sprites/Player/player-static-left.png"
+        ));
+
         this.walkingSpriteLeft = new Sprite(Arrays.asList(
                 "src/main/resources/Sprites/Player/player-left.png"
         ));
@@ -38,6 +44,9 @@ public class PlayerView implements ElementView<Player> {
         ));
         this.idleSpriteRight = new Sprite(Arrays.asList(
                 "src/main/resources/Sprites/Player/player.png"
+        ));
+        this.idleStaticSpriteRight = new Sprite(Arrays.asList(
+                "src/main/resources/Sprites/Player/player-static.png"
         ));
         this.runningSpriteRight = new Sprite(Arrays.asList(
                 "src/main/resources/Sprites/Player/right-run.png"
@@ -65,7 +74,7 @@ public class PlayerView implements ElementView<Player> {
                 case "falling" -> fallingSpriteRight;
                 case "running" -> runningSpriteRight;
                 case "walking" -> walkingSpriteRight;
-                default -> idleSpriteRight;
+                default -> (frameCount / 500 % 2 == 0) ? idleSpriteRight : idleStaticSpriteRight;
             };
             currentSprite.draw(gui.getTextGraphics(), player.getPosition().getX(), player.getPosition().getY(), frameCount);
         } else {
@@ -74,7 +83,7 @@ public class PlayerView implements ElementView<Player> {
                 case "falling" -> fallingSpriteLeft;
                 case "running" -> runningSpriteLeft;
                 case "walking" -> walkingSpriteLeft;
-                default -> idleSpriteLeft;
+                default -> (frameCount / 500 % 2 == 0) ? idleSpriteLeft : idleStaticSpriteLeft;
             };
             currentSprite.draw(gui.getTextGraphics(), player.getPosition().getX(), player.getPosition().getY(), frameCount);
         }
