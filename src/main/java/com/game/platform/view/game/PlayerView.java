@@ -43,16 +43,16 @@ public class PlayerView implements ElementView<Player> {
                 "src/main/resources/Sprites/Player/player-jump-right.png"
         ));
         this.idleSpriteRight = new Sprite(Arrays.asList(
-                "src/main/resources/Sprites/Player/player.png"
+                "src/main/resources/Sprites/Player/player-right.png"
         ));
         this.idleStaticSpriteRight = new Sprite(Arrays.asList(
-                "src/main/resources/Sprites/Player/player-static.png"
+                "src/main/resources/Sprites/Player/player-static-right.png"
         ));
         this.runningSpriteRight = new Sprite(Arrays.asList(
                 "src/main/resources/Sprites/Player/right-run.png"
         ));
         this.walkingSpriteRight = new Sprite(Arrays.asList(
-                "src/main/resources/Sprites/Player/player.png"
+                "src/main/resources/Sprites/Player/player-right.png"
         ));
         this.jumpingSpriteRight = new Sprite(Arrays.asList(
                 "src/main/resources/Sprites/Player/player-jump-right.png"
