@@ -17,7 +17,7 @@ public class WinState extends State<WinMenu>{
         super(model);
     }
 
-    public View<WinMenu> getView() {
+    public View<WinMenu> getView() throws IOException {
         return new WinMenuVIew(getModel());
     }
 
