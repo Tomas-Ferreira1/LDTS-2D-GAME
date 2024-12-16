@@ -8,7 +8,7 @@ public class HelpMenu {
     private final List<String> entries;
     private int currentEntry = 0;
 
-    public HelpMenu(){this.entries = List.of("Back");}
+    public HelpMenu(){this.entries = List.of("██████\n██████\n██████\n██████");}
 
     public void nextEntry() {
         currentEntry++;
