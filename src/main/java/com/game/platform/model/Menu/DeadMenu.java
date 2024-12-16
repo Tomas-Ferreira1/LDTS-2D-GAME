@@ -8,7 +8,7 @@ public class DeadMenu{
     private final List<String> entries;
     private int currentEntry = 0;
 
-    public DeadMenu(){this.entries = Arrays.asList("Start", "Exit");}
+    public DeadMenu(){this.entries = Arrays.asList("██████\n██████\n██████\n██████", "██████\n██████\n██████\n██████");}
 
     public void nextEntry() {
         currentEntry++;
