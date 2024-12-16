@@ -8,7 +8,7 @@ public class WinMenu {
     private final List<String> entries;
     private int currentEntry = 0;
 
-    public WinMenu(){this.entries = List.of("Exit");}
+    public WinMenu(){this.entries = List.of("██████\n██████\n██████\n██████", "██████\n██████\n██████\n██████");}
 
     public void nextEntry() {
         currentEntry++;
@@ -31,7 +31,7 @@ public class WinMenu {
     }
 
     public boolean isSelectedExit() {
-        return isSelected(0);
+        return isSelected(1);
     }
 
     public boolean isSelectedStart() {

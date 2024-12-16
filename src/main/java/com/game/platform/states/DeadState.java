@@ -17,7 +17,7 @@ public class DeadState extends State<DeadMenu> {
         super(model);
     }
 
-    public View<DeadMenu> getView() {
+    public View<DeadMenu> getView() throws IOException {
         return new DeadMenuView(getModel());
     }
 
