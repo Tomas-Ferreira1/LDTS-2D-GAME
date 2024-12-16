@@ -18,6 +18,8 @@ public class HelpMenuView extends View<HelpMenu> {
     private final Sprite flymonsterSprite;
     private final Sprite backSprite;
     private final Sprite picoSprite;
+    private final Sprite flagSprite;
+    private final Sprite portalSprite;
 
     public HelpMenuView(HelpMenu helpMenu) throws IOException {
         super (helpMenu);
@@ -33,22 +35,34 @@ public class HelpMenuView extends View<HelpMenu> {
         this.backSprite = new Sprite(Collections.singletonList(backPath));
         String picoPath = "src/main/resources/Sprites/Walls/trap.png";
         this.picoSprite = new Sprite(Collections.singletonList(picoPath));
+        String flagPath = "src/main/resources/Sprites/Flag/Flag.png";
+        this.flagSprite= new Sprite(Collections.singletonList(flagPath));
+        String portalPath = "src/main/resources/Sprites/Walls/portal.png";
+        this.portalSprite = new Sprite(Collections.singletonList(portalPath));
     }
 
     @Override
     public void drawElements(GUI gui) {
 
-        shieldSprite.draw(gui.getTextGraphics(), 5, 5, System.currentTimeMillis());
-        coinSprite.draw(gui.getTextGraphics(), 5, 12, System.currentTimeMillis());
-        monsterSprite.draw(gui.getTextGraphics(), 5, 17, System.currentTimeMillis());
-        flymonsterSprite.draw(gui.getTextGraphics(), 5, 23, System.currentTimeMillis());
+        shieldSprite.draw(gui.getTextGraphics(), 100, 5, System.currentTimeMillis());
+        coinSprite.draw(gui.getTextGraphics(), 100, 12, System.currentTimeMillis());
+        monsterSprite.draw(gui.getTextGraphics(), 100, 17, System.currentTimeMillis());
+        flymonsterSprite.draw(gui.getTextGraphics(), 100, 23, System.currentTimeMillis());
         backSprite.draw(gui.getTextGraphics(), 10, 43, System.currentTimeMillis());
-        picoSprite.draw(gui.getTextGraphics(), 5, 30, System.currentTimeMillis());
+        picoSprite.draw(gui.getTextGraphics(), 100, 30, System.currentTimeMillis());
+        flagSprite.draw(gui.getTextGraphics(), 100, 35, System.currentTimeMillis());
+        portalSprite.draw(gui.getTextGraphics(), 5, 25, System.currentTimeMillis());
 
-        gui.drawText(new Position(10, 6), "O shield serve para dar vida!", "#000000");
-        gui.drawText(new Position(10, 13), "A coin é um coletável, deves coletar o máximo que conseguires!", "#000000");
-        gui.drawText(new Position(11, 22), "Os monstros tiram vida, deves afastar-te deles!", "#000000");
-        gui.drawText(new Position(10, 31), "As armadilhas matam-te de imediato, podem aparecer no chão ou no teto!", "#000000");
+        gui.drawText(new Position(105, 8), "O shield serve para dar vida!", "#000000");
+        gui.drawText(new Position(105, 13), "A coin é um coletável, deves coletar o máximo que conseguires!", "#000000");
+        gui.drawText(new Position(106, 22), "Os monstros tiram vida, deves afastar-te deles!", "#000000");
+        gui.drawText(new Position(105, 31), "As armadilhas matam-te de imediato, podem aparecer no chão ou no teto!", "#000000");
+        gui.drawText(new Position(106, 39), "A bandeira sinaliza o fim, coleta-a para venceres!", "#000000");
+        gui.drawText(new Position(5, 10), "A movimentação é gerida através das setas no teclado", "#000000");
+        gui.drawText(new Position(5, 12), "O objetivo do jogo é alcançar os portais até chegares à bandeira final", "#000000");
+        gui.drawText(new Position(5, 14), "Para entares nos portais deves clicar na tecla 'espaço' do teclado", "#000000");
+        gui.drawText(new Position(5, 16), "Quando um inimigo te atinge existe um tempo de cooldown até que possas perder vidas de novo", "#000000");
+        gui.drawText(new Position(17, 30), "O portal é o que te permite avançar no mapa, alcança-os!", "#000000");
         for (int i = 0; i < getModel().getNumberEntries(); i++) {
             String[] lines = getModel().getEntry(i).split("\n");
             for (int lineIndex = 0; lineIndex < lines.length; lineIndex++) {
