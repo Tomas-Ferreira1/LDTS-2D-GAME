@@ -16,6 +16,7 @@ public class MenuView extends View<Menu> {
     private final Sprite startSprite;
     private final Sprite exitSprite;
     private final Sprite intructionstSprite;
+    private final Sprite bonecosprite;
 
     public MenuView(Menu menu) throws IOException {
         super(menu);
@@ -29,6 +30,8 @@ public class MenuView extends View<Menu> {
         this.intructionstSprite = new Sprite(Collections.singletonList(instructionPath));
         String menuPath = "src/main/resources/Sprites/Menu/menu.png";
         this.menuSprite = new Sprite(Collections.singletonList(menuPath));
+        String bonecoPath = "src/main/resources/Sprites/Menu/boneco.png";
+        this.bonecosprite = new Sprite(Collections.singletonList(bonecoPath));
     }
 
     @Override
@@ -36,13 +39,15 @@ public class MenuView extends View<Menu> {
 
         menuSprite.draw(gui.getTextGraphics(), 20, 6, System.currentTimeMillis());
 
-        logoSprite.draw(gui.getTextGraphics(), 100, 4, System.currentTimeMillis());
+        logoSprite.draw(gui.getTextGraphics(), 120, 4, System.currentTimeMillis());
 
         startSprite.draw(gui.getTextGraphics(), 20, 20, System.currentTimeMillis());
 
         intructionstSprite.draw(gui.getTextGraphics(), 20, 27, System.currentTimeMillis());
 
         exitSprite.draw(gui.getTextGraphics(), 20, 34, System.currentTimeMillis());
+
+        bonecosprite.draw(gui.getTextGraphics(), 80, 12, System.currentTimeMillis());
 
         for (int i = 0; i < getModel().getNumberEntries(); i++) {
             String[] lines = getModel().getEntry(i).split("\n");
