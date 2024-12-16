@@ -181,4 +181,8 @@ public class Player extends Element {
             return "idle"; // Animação de ocioso
         }
     }
+
+    public void setLives(int lives) {
+        this.lives = lives;
+    }
 }

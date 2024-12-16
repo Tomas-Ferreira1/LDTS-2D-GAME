@@ -108,6 +108,8 @@ public abstract class PlayerState {
     private void handleCollision(CollisionBox box, Arena arena) {
         if (arena.isEnemy(box)) {
             player.decreaseLives();
+        } else if (arena.isFixedEnemy(box)) {
+            player.setLives(0);
         } else if (arena.isCollectable(box)) {
             Collectable collectable = arena.getCollectableAt(box);
             if (collectable instanceof Coin) {

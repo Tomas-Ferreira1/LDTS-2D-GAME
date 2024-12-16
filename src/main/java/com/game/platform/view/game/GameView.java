@@ -17,6 +17,7 @@ public class GameView extends View<Arena> {
     protected void drawElements(GUI gui) throws IOException {
         drawElements(gui, getModel().getBackgrounds(), new BackgroundView());
         drawElements(gui, getModel().getWalls(), new WallsView());
+        drawElements(gui, getModel().getFixedEnemies(), new FixedEnemyView());
         drawElements(gui, getModel().getEnemies(), new EnemyView());
         drawElement(gui, getModel().getPlayer(), new PlayerView());
         drawElements(gui, getModel().getCollectables(), new CollectableView());

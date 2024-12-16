@@ -2,7 +2,7 @@ package com.game.platform.model.Arena;
 
 import com.game.platform.model.elements.CollisionBox;
 import com.game.platform.model.elements.enemies.Enemy;
-import com.game.platform.model.elements.fixed.Fixed;
+import com.game.platform.model.elements.enemies.fixed.Fixed;
 import com.game.platform.model.elements.fixed.background.Background;
 import com.game.platform.model.elements.fixed.background.Portal;
 import com.game.platform.model.elements.fixed.collectable.Coin;
@@ -28,6 +28,7 @@ public class Arena {
     private List<Walls> walls;
     private List<Collectable> collectables;
     private List<Background> backgrounds;
+    private List<Fixed> enemiesFixed;
     private List<Collectable> shields;
     private Flag flag;
 
@@ -86,6 +87,14 @@ public class Arena {
         this.enemies = enemies;
     }
 
+    public List<Fixed> getFixedEnemies() {
+        return enemiesFixed;
+    }
+
+    public void setFixedEnemies(List<Fixed> enemiesFixed) {
+        this.enemiesFixed = enemiesFixed;
+    }
+
     public List<Walls> getWalls() {
         return walls;
     }
@@ -104,6 +113,13 @@ public class Arena {
     public boolean isEnemy(CollisionBox collisionBox) {
         for (Enemy enemy : enemies)
             if (enemy.getCollisionBox().collidesWith(collisionBox))
+                return true;
+        return false;
+    }
+
+    public boolean isFixedEnemy(CollisionBox collisionBox){
+        for (Fixed enemyFixed : enemiesFixed)
+            if (enemyFixed.getCollisionBox().collidesWith(collisionBox))
                 return true;
         return false;
     }
