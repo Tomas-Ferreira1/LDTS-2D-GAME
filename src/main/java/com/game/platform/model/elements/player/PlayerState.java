@@ -107,7 +107,9 @@ public abstract class PlayerState {
 
     private void handleCollision(CollisionBox box, Arena arena) {
         if (arena.isEnemy(box)) {
-            player.decreaseLives();
+            if (!player.isCooldownActive()) {
+                player.decreaseLives();
+            }
         } else if (arena.isFixedEnemy(box)) {
             player.setLives(0);
         } else if (arena.isCollectable(box)) {
