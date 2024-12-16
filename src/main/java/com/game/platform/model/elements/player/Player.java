@@ -19,7 +19,7 @@ public class Player extends Element {
     private boolean isFinal;
     private Arena arena;
     private long lastCollisionTime = 0;
-    private static final long COLLISION_COOLDOWN = 2000;
+    private static final long COLLISION_COOLDOWN = 1000;
 
 
     public Player(int x, int y, Arena arena) {
