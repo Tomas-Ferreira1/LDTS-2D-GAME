@@ -42,7 +42,7 @@ public class WinMenuVIew extends View<WinMenu> {
         for (int i = 0; i < getModel().getNumberEntries(); i++) {
             String[] lines = getModel().getEntry(i).split("\n");
             for (int lineIndex = 0; lineIndex < lines.length; lineIndex++) {
-                String color = getModel().isSelected(i) ? "#FFD700" : "#FFFFFF"; // Amarelo se selecionado, branco caso contrário
+                String color = getModel().isSelected(i) ? "#FFD700" : "#FFFFFF";
                 gui.drawText(new Position(5, 20 + i * 7 + lineIndex), lines[lineIndex], color);
             }
         }

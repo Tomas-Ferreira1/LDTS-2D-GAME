@@ -14,8 +14,8 @@ public class Sprite {
     private int width;
     private int height;
     private int currentFrame = 0; // Indice do quadro atual para animação
-    private int frameDelay = 10;  // Quantos quadros até mudar para o próximo quadro (tempo de animação)
-    private int frameCounter = 0; // Contador de quadros para gerenciar o tempo de mudança de animação
+    private int frameDelay = 10;  // Quantos quadros para mudar
+    private int frameCounter = 0; // Contador de quadros para gerenciar mudanças nas animações
 
     public Sprite(List<String> spriteFilePaths) throws IOException {
         spriteImages = loadSprites(spriteFilePaths);
@@ -34,9 +34,8 @@ public class Sprite {
     }
 
     public void draw(TextGraphics graphics, int startX, int startY, long frameCount) {
-        if (spriteImages.isEmpty()) return; // Se não há sprites para desenhar, não faz nada.
+        if (spriteImages.isEmpty()) return;
 
-        // A cada `frameDelay` quadros, mudamos para o próximo quadro
         frameCounter++;
         if (frameCounter >= frameDelay) {
             frameCounter = 0;

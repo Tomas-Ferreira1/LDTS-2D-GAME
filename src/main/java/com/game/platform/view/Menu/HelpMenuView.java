@@ -66,7 +66,7 @@ public class HelpMenuView extends View<HelpMenu> {
         for (int i = 0; i < getModel().getNumberEntries(); i++) {
             String[] lines = getModel().getEntry(i).split("\n");
             for (int lineIndex = 0; lineIndex < lines.length; lineIndex++) {
-                String color = getModel().isSelected(i) ? "#FFD700" : "#FFFFFF"; // Amarelo se selecionado, branco caso contrário
+                String color = getModel().isSelected(i) ? "#FFD700" : "#FFFFFF";
                 gui.drawText(new Position(2, 44 + i * 7 + lineIndex), lines[lineIndex], color);
             }
         }

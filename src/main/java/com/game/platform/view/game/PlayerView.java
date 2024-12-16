@@ -67,7 +67,7 @@ public class PlayerView implements ElementView<Player> {
     public void draw(Player player, GUI gui) {
         // Selecionar o sprite correto baseado na animação
         Sprite currentSprite;
-        long frameCount = System.currentTimeMillis(); // Contagem de quadros usando o tempo
+        long frameCount = System.currentTimeMillis(); // Contagem de quadros
         if (player.isFacingRight()) {
             currentSprite = switch (player.getAnimation()) {
                 case "jumping" -> jumpingSpriteRight;

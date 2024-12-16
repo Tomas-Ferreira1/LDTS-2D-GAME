@@ -17,7 +17,6 @@ public class BackgroundView implements ElementView<Background> {
     private Sprite getBackgroundSprite(Background background) throws IOException {
         String spritePath = background.getSpritePath();
         if (!spriteCache.containsKey(spritePath)) {
-            // Carregar o sprite para o caminho específico do collectable
             spriteCache.put(spritePath, new Sprite(Collections.singletonList(spritePath)));
         }
         return spriteCache.get(spritePath);
@@ -25,8 +24,8 @@ public class BackgroundView implements ElementView<Background> {
 
     @Override
     public void draw(Background background, GUI gui) throws IOException {
-        // Passar o frameCount para o método draw da classe Sprite, garantindo que a animação seja atualizada
-        long frameCount = System.currentTimeMillis(); // Usando o tempo atual como o frameCount, mas você pode substituir por um contador de quadros real
+
+        long frameCount = System.currentTimeMillis();
         getBackgroundSprite(background).draw(gui.getTextGraphics(), background.getPosition().getX(), background.getPosition().getY(), frameCount);
     }
 }
