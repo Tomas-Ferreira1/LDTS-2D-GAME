@@ -117,6 +117,13 @@ public class Arena {
         return false;
     }
 
+    public boolean isFixedEnemy(CollisionBox collisionBox){
+        for (Fixed enemyFixed : enemiesFixed)
+            if (enemyFixed.getCollisionBox().collidesWith(collisionBox))
+                return true;
+        return false;
+    }
+
     public boolean isCollectable(CollisionBox collisionBox) {
         for (Collectable collectable : collectables)
             if (collectable.getCollisionBox().collidesWith(collisionBox))

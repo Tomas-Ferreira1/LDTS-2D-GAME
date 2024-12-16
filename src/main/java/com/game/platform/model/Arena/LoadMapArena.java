@@ -156,7 +156,7 @@ public class LoadMapArena extends ArenaFactory {
             String line = lines.get(y);
             int x;
             for (x = 0; x < line.length(); x++) {
-                if (line.charAt(x) == 'A') enemiesFixed.add(new Trap(x, y, 3, 2));
+                if (line.charAt(x) == 'T') enemiesFixed.add(new Trap(x, y, 3, 2));
 
             }
         }
