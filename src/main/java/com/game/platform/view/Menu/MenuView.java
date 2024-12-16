@@ -34,15 +34,15 @@ public class MenuView extends View<Menu> {
     @Override
     public void drawElements(GUI gui) {
 
-        menuSprite.draw(gui.getTextGraphics(), 12, 6, System.currentTimeMillis());
+        menuSprite.draw(gui.getTextGraphics(), 16, 6, System.currentTimeMillis());
 
         logoSprite.draw(gui.getTextGraphics(), 100, 15, System.currentTimeMillis());
 
-        startSprite.draw(gui.getTextGraphics(), 12, 20, System.currentTimeMillis());
+        startSprite.draw(gui.getTextGraphics(), 16, 20, System.currentTimeMillis());
 
-        intructionstSprite.draw(gui.getTextGraphics(), 12, 27, System.currentTimeMillis());
+        intructionstSprite.draw(gui.getTextGraphics(), 16, 27, System.currentTimeMillis());
 
-        exitSprite.draw(gui.getTextGraphics(), 12, 34, System.currentTimeMillis());
+        exitSprite.draw(gui.getTextGraphics(), 16, 34, System.currentTimeMillis());
 
         for (int i = 0; i < getModel().getNumberEntries(); i++) {
             String[] lines = getModel().getEntry(i).split("\n");
