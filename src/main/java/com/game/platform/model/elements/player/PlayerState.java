@@ -132,8 +132,7 @@ public abstract class PlayerState {
     protected Vector limitVelocity(Vector velocity) {
         double vx = Math.min(player.getMaxVelocityX(), Math.max(-player.getMaxVelocityX(), velocity.x()));
         double vy = Math.min(player.getMaxVelocityY(), velocity.y());
-        if (Math.abs(vx) < 0.2)
-            vx = 0;
+
         return new Vector(vx, vy);
     }
 

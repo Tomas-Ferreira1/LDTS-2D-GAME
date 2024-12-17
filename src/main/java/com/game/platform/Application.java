@@ -32,7 +32,6 @@ public class Application {
         this.lanternaGUI = new LanternaGUI(150,40);
         this.state = new MenuState(new Menu());
 
-        // Verificação do caminho do arquivo de áudio
 
         URL audioFile = getClass().getClassLoader().getResource("Music/musicadefundo.wav");
         if (audioFile == null) {
@@ -40,7 +39,6 @@ public class Application {
             throw new Exception("Audio file not found!");
         }
 
-        // Carregar o áudio
         Clip clip = AudioSystem.getClip();
         if (clip == null) {
             System.out.println("Error: Unable to get audio clip!");
@@ -53,10 +51,8 @@ public class Application {
             throw new Exception("Error: AudioInputStream is null!");
         }
 
-        // Carregar o som usando o SoundLoader
         this.backgroundMusic = new BackgroundMusic(new SoundLoader().loadSound(audioInputStream, clip));
 
-        // Verificar se o controle de ganho está disponível
         if (backgroundMusic.getSound().isControlSupported(FloatControl.Type.MASTER_GAIN)) {
             FloatControl gainControl = (FloatControl) backgroundMusic.getSound().getControl(FloatControl.Type.MASTER_GAIN);
             gainControl.setValue(-15f);
