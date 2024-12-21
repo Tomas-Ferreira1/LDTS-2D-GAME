@@ -39,8 +39,6 @@ public class ArenaController extends GameController{
         else{
             playerController.step(application, action, time);
             enemyController.step(application, action, time);
-
-            /*getModel().update();*/
         }
     }
 }
