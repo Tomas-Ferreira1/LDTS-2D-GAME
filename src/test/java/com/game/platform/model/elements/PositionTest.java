@@ -18,9 +18,9 @@ class PositionTest {
     @Test
     void goRight() {
         Position position = new Position(5, 10);
-        Position rightPosition = position.goRight();
+        Position rightPosition = position.goRight(2);
 
-        assertEquals(6, rightPosition.getX());
+        assertEquals(7, rightPosition.getX());
         assertEquals(10, rightPosition.getY());
     }
 
