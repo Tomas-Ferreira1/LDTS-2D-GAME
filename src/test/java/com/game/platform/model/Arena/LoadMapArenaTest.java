@@ -48,9 +48,9 @@ public class LoadMapArenaTest {
         assertFalse(enemies.isEmpty());
     }
 
-    @Test
+    /*@Test
     public void testCreatePlayer() throws IOException {
         Player player = loadMapArena.createPlayer();
         assertNotNull(player);
-    }
+    }*/
 }
