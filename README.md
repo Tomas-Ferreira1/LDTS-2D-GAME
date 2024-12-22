@@ -1,10 +1,10 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/rUa5vdmg)
 
-# LDTS_G0205 - Real Jumper
+# LDTS_G0205 - Real Jump
 
 ## 1. Introdução
 
-Este projeto consistiu no desenvolvimento de um jogo de plataforma 2D, em **JAVA**, que recorre à framework **Lanterna** para criar a interface gráfica. O principal objetivo do jogo é proporcionar uma boa experiência ao jogador, suportada por diversas funcionalidades que serão detalhadas ao longo deste documento. O projeto adota princípios de programação orientada a objetos, com destaque para a utilização do padrão de design **MVC**(Model-View-Controller), de forma a estruturar o código de maneira modular e de facilitar a sua manutenção. Este projeto foi desenvolvido pelos alunos João Pedro Sousa (up202304607@up.pt), Gonçalo de Carvalho (up2023) e Tomás Ferreira (up2023)  . 
+Este projeto consistiu no desenvolvimento de um jogo de plataforma 2D, em **JAVA**, que recorre à framework **Lanterna** para criar a interface gráfica. O principal objetivo do jogo é proporcionar uma boa experiência ao jogador, suportada por diversas funcionalidades que serão detalhadas ao longo deste documento. O projeto adota princípios de programação orientada a objetos, com destaque para a utilização do padrão de design **MVC**(Model-View-Controller), de forma a estruturar o código de maneira modular e de facilitar a sua manutenção. Este projeto foi desenvolvido pelos alunos João Pedro Sousa (up202304607@up.pt), Gonçalo de Carvalho (up202304562@up.pt) e Tomás Ferreira (up2023)  . 
 
 ---
 
@@ -28,7 +28,10 @@ As funcionalidades implementadas garantem uma base sólida para o jogo, permitin
 ## **2.2 Mockups** ##
 
 ### Menus ###
-![img.png](README_IMG/img.png)
+![img.png](README_IMG/Menu1.png)
+![img.png](README_IMG/Menu2.png)
+![img.png](README_IMG/Menu3.png)
+![img.png](README_IMG/Menu4.png)
 
 ### Demonstração de Gameplay ###
 ![img_1.png](README_IMG/img_1.png)
@@ -54,19 +57,19 @@ Esta estrutura modular permite que cada componente seja desenvolvido e testado d
 Durante o desenvolvimento do projeto surgiram diversas dificuldades que tivemos de superar, para tal recorremos à implementação de diversos **Design Patterns** de forma a conseguir melhorar a compreensão, eficiência e modularidade do nosso código.
 #### **State Pattern (Padrão de Estado)**
 - **Localização:** Implementado na transição entre `MenuState` e outros estados do jogo dentro do método `step()` da classe `ArenaController`.
-- **Explicação:** Permite que o jogo alterne entre diferentes comportamentos (menus, jogo ativo) sem modificar o código do controlador principal, delegando a lógica para classes específicas como `MenuState`.
+- **Benefícios:** Permite que o jogo alterne entre diferentes comportamentos (menus, jogo ativo) sem modificar o código do controlador principal, delegando a lógica para classes específicas como `MenuState`.
 
 #### **Controller Pattern (Padrão de Controlador)**
 - **Localização:** Classes como `ArenaController`, `PlayerController` e `EnemyController`.
-- **Explicação:** Centralizam a lógica de controlo e interação do jogador e dos inimigos, isolando a lógica do jogo do **Model** e da interface gráfica.
+- **Benefícios:** Centralizam a lógica de controlo e interação do jogador e dos inimigos, isolando a lógica do jogo do **Model** e da interface gráfica.
 
 #### **Composition Over Inheritance (Composição em vez de Herança)**
 - **Localização:** A classe `Element` utiliza composição para associar `CollisionBox` e `Position`.
-- **Explicação:** Em vez de herdar de uma classe base genérica, `Element` compõe-se de diferentes objetos, tornando-a mais flexível e reutilizável.
+- **Benefícios:** Em vez de herdar de uma classe base genérica, `Element` compõe-se de diferentes objetos, tornando-a mais flexível e reutilizável.
 
 #### **Strategy Pattern (Padrão de Estratégia)**
 - **Localização:** A separação entre `PlayerController` e `EnemyController` indica que diferentes estratégias podem ser usadas para gerir jogadores e inimigos.
-- **Explicação:** Permite implementar diferentes lógicas de controlo sem afetar o restante do código.
+- **Benefícios:** Permite implementar diferentes lógicas de controlo sem afetar o restante do código.
 
 ---
 
@@ -90,8 +93,21 @@ Durante o desenvolvimento do projeto surgiram diversas dificuldades que tivemos 
 
 ---
 
-### **UML**
+## **3. Testes** 
+
+---
+
+## **4. UML**
 ![uml.png](README_IMG/uml.png)
 
 ---
 
+## **5. Autoavaliação**
+
+Acreditamos que todos tivemos o mesmo nível de empenho na realização do projeto, conseguindo trabalhar bem em grupo mantendo a organização e a delegação de tarefas bem definidas.
+
+**-João Sousa: 33%**
+
+**-Gonçalo de Carvalho: 33%**
+
+**-Tomás Ferreira: 33%**
