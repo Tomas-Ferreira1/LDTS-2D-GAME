@@ -111,3 +111,13 @@ Acreditamos que todos tivemos o mesmo nível de empenho na realização do proje
 **-Gonçalo de Carvalho: 33%**
 
 **-Tomás Ferreira: 33%**
+
+## **6. Bibliografia**
+
+Durante a realização do projeto, tivemos necessidade de consultar diversas fontes de informação de forma a conseguimos ter um olhar mais amplo, sobre métodos e formas de implementar diferentes funcionalidades.
+
+https://github.com/Process-ing/feup-ldts
+
+https://github.com/arestivo/hero-solid/
+
+https://github.com/CarlosMealha/FEUP-LDTS-GAME
