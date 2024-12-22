@@ -98,7 +98,7 @@ Durante o desenvolvimento do projeto surgiram diversas dificuldades que tivemos 
 ---
 
 ## **4. UML**
-![uml.png](README_IMG/uml.png)
+![uml.png](README_IMG/UML2.png)
 
 ---
 
