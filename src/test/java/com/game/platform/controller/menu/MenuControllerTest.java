@@ -5,7 +5,6 @@ import com.game.platform.GUI.GUI;
 import com.game.platform.model.Menu.Menu;
 import com.game.platform.states.GameState;
 import com.game.platform.states.HelpState;
-import com.game.platform.model.Menu.HelpMenu;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
