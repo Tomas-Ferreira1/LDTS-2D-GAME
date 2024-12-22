@@ -13,7 +13,7 @@ public class CollectableView implements ElementView<Collectable> {
 
     private final Map<String, Sprite> spriteCache = new HashMap<>();
 
-    private Sprite getCollectableSprite(Collectable collectable) throws IOException {
+    public Sprite getCollectableSprite(Collectable collectable) throws IOException {
         String spritePath = collectable.getSpritePath();
         if (!spriteCache.containsKey(spritePath)) {
             spriteCache.put(spritePath, new Sprite(Collections.singletonList(spritePath)));
