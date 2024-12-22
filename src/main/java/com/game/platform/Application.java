@@ -32,33 +32,19 @@ public class Application {
         this.lanternaGUI = new LanternaGUI(150,40);
         this.state = new MenuState(new Menu());
 
-
         URL audioFile = getClass().getClassLoader().getResource("Music/musicadefundo.wav");
-        if (audioFile == null) {
-            System.out.println("Audio file not found!");
-            throw new Exception("Audio file not found!");
-        }
 
         Clip clip = AudioSystem.getClip();
-        if (clip == null) {
-            System.out.println("Error: Unable to get audio clip!");
-            throw new Exception("Error: Unable to get audio clip!");
-        }
 
         AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(audioFile);
-        if (audioInputStream == null) {
-            System.out.println("Error: AudioInputStream is null!");
-            throw new Exception("Error: AudioInputStream is null!");
-        }
 
         this.backgroundMusic = new BackgroundMusic(new SoundLoader().loadSound(audioInputStream, clip));
 
         if (backgroundMusic.getSound().isControlSupported(FloatControl.Type.MASTER_GAIN)) {
             FloatControl gainControl = (FloatControl) backgroundMusic.getSound().getControl(FloatControl.Type.MASTER_GAIN);
             gainControl.setValue(-15f);
-        } else {
-            System.out.println("Error: MASTER_GAIN control not supported!");
         }
+
         this.map = 1;
         this.lives = 1;
         this.coins = 0;
@@ -87,22 +73,6 @@ public class Application {
             }
         }
         lanternaGUI.close();
-    }
-
-    public int getCoins() {
-        return coins;
-    }
-
-    public void setCoins(int coins) {
-        this.coins = coins;
-    }
-
-    public int getLives() {
-        return lives;
-    }
-
-    public void setLives(int lives) {
-        this.lives = lives;
     }
 
     public void increaseMap() throws IOException {
