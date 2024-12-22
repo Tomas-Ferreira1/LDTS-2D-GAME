@@ -4,10 +4,6 @@ import java.io.IOException;
 
 public class Floor extends Walls{
 
-    public Floor(int x, int y) throws IOException {
-        super(x, y);
-    }
-
     public Floor(int x, int y, int width, int height) throws IOException {
         super(x, y, width, height);
     }
