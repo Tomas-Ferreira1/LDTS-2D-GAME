@@ -1,4 +1,4 @@
-package com.game.Sound;
+package com.game.platform.Sound;
 
 import com.game.platform.Sound.SoundLoader;
 import org.junit.jupiter.api.BeforeEach;

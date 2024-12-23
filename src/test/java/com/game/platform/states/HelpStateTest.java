@@ -1,4 +1,4 @@
-package com.game.states;
+package com.game.platform.states;
 
 import com.game.platform.controller.Controller;
 import com.game.platform.controller.menu.HelpController;

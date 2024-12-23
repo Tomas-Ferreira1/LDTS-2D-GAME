@@ -1,4 +1,4 @@
-package com.game.View.game;
+package com.game.platform.View.game;
 
 import com.game.platform.GUI.GUI;
 import com.game.platform.model.elements.fixed.background.Background;
