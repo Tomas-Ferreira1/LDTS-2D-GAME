@@ -4,7 +4,7 @@
 
 ## 1. Introdução
 
-Este projeto consistiu no desenvolvimento de um jogo de plataforma 2D, em **JAVA**, que recorre à framework **Lanterna** para criar a interface gráfica. O principal objetivo do jogo é proporcionar uma boa experiência ao jogador, suportada por diversas funcionalidades que serão detalhadas ao longo deste documento. O projeto adota princípios de programação orientada a objetos, com destaque para a utilização do padrão de design **MVC**(Model-View-Controller), de forma a estruturar o código de maneira modular e de facilitar a sua manutenção. Este projeto foi desenvolvido pelos alunos João Pedro Sousa (up202304607@up.pt), Gonçalo de Carvalho (up202304562@up.pt) e Tomás Ferreira (up2023)  . 
+Este projeto consistiu no desenvolvimento de um jogo de plataforma 2D, em **JAVA**, que recorre à framework **Lanterna** para criar a interface gráfica. O principal objetivo do jogo é proporcionar uma boa experiência ao jogador, suportada por diversas funcionalidades que serão detalhadas ao longo deste documento. O projeto adota princípios de programação orientada a objetos, com destaque para a utilização do padrão de design **MVC**(Model-View-Controller), de forma a estruturar o código de maneira modular e de facilitar a sua manutenção. Este projeto foi desenvolvido pelos alunos João Pedro Sousa (up202304607@up.pt), Gonçalo de Carvalho (up202304562@up.pt) e Tomás Ferreira (up202305823@up.pt)  . 
 
 ---
 
@@ -34,7 +34,9 @@ As funcionalidades implementadas garantem uma base sólida para o jogo, permitin
 ![img.png](README_IMG/Menu4.png)
 
 ### Demonstração de Gameplay ###
-![img_1.png](README_IMG/img_1.png)
+![img.gif](README_IMG/1ºnivel.gif)
+![img.gif](README_IMG/2ºnivel.gif)
+![img.gif](README_IMG/3ºnivel.gif)
 
 ---
 
