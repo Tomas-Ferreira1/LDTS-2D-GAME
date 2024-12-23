@@ -94,7 +94,8 @@ Durante o desenvolvimento do projeto surgiram diversas dificuldades que tivemos 
 ---
 
 ## **3. Testes** 
-
+![img_1.png](README_IMG/coverage.png)
+![img_1.png](README_IMG/pitest.png)
 ---
 
 ## **4. UML**
