@@ -194,14 +194,14 @@ public class Arena {
     }
 
 
-    public Portal[] getPortals() {
+    public List<Portal> getPortals() {
         List<Portal> portals = new ArrayList<>();
         for (Background background : backgrounds) {
             if (background instanceof Portal) {
                 portals.add((Portal) background);
             }
         }
-        return portals.toArray(new Portal[0]);
+        return portals;
     }
 
 }

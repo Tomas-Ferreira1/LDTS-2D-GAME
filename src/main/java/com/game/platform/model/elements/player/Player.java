@@ -21,17 +21,6 @@ public class Player extends Element {
     private long lastCollisionTime = 0;
     private static final long COLLISION_COOLDOWN = 1000;
 
-
-    public Player(int x, int y, Arena arena) {
-        super(x, y);
-        this.velocity = new Vector(0,0);
-        this.maxVelocity = new Vector(2,3);
-        this.accelaration = new Vector(1,3);
-        this.isFacingRight = true;
-        this.isFinal = false;
-        this.currentState = new GroundState(this);
-    }
-
     public Player(int x, int y, int width, int height, Arena arena) throws IOException {
         super(x, y, width, height);
         this.velocity = new Vector(0,0);
@@ -70,39 +59,12 @@ public class Player extends Element {
         this.currentState = state;
     }
 
-    /*public void update(Arena arena) {
-        this.currentState.handle(this, arena);
-    }*/
-
     public boolean isJumping() {
         return this.currentState instanceof JumpingState;
     }
 
     public PlayerState getCurrentState() {
         return currentState;
-    }
-
-    //Não é usado
-    public void move(Position newPosition, Arena arena) {
-        CollisionBox newCollisionBox = new CollisionBox(
-                newPosition,
-                this.getCollisionBox().getWidth(),
-                this.getCollisionBox().getHeight()
-        );
-
-        if (arena.isEmpty(newCollisionBox)) {
-            if (arena.isEnemy(newCollisionBox)) {
-                decreaseLives();
-            }
-            if (arena.isShield(newCollisionBox)){
-                increaseLives();
-                arena.erase(newCollisionBox);
-            }
-            if (arena.isCollectable(newCollisionBox)) {
-                arena.collect(newCollisionBox);
-            }
-            this.setPosition(newPosition);
-        }
     }
 
     public Vector getVelocity() {

@@ -8,8 +8,6 @@ public abstract class Collectable extends Fixed {
 
     private boolean collected;
 
-    public Collectable(int x, int y) {super(x, y); this.collected = false;}
-
     public Collectable(int x, int y, int width, int height) throws IOException {super(x, y, width, height); this.collected = false;}
 
     public boolean isCollected() {

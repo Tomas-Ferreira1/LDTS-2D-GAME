@@ -45,31 +45,6 @@ public class LanternaGUI implements GUI{
         return screen;
     }
 
-
-    private void drawCharacter(int x, int y, char c, String color) {
-        TextGraphics tg = screen.newTextGraphics();
-        tg.setForegroundColor(TextColor.Factory.fromString(color));
-        tg.putString(x, y + 1, "" + c);
-    }
-
-    @Override
-    public void drawEnemy(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'M', "#CC0000");
-    }
-
-    @Override
-    public void drawCoin(Position position) { drawCharacter(position.getX(), position.getY(), 'C', "#FFD700");}
-
-    @Override
-    public void drawPlayer(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'H', "#FFD700");
-    }
-
-    @Override
-    public void drawWall(Position position) {
-        drawCharacter(position.getX(), position.getY(), '-', "#3333FF");
-    }
-
     @Override
     public void drawText(Position position, String text, String color) {
         TextGraphics tg = screen.newTextGraphics();

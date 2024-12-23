@@ -15,14 +15,17 @@ public class MenuTest {
 
     @Test
     public void testInitialState(){
-        assertEquals(2, menu.getNumberEntries());
-        assertEquals("Start", menu.getEntry(0));
+        assertEquals(3, menu.getNumberEntries());
+        assertEquals("██████\n██████\n██████\n██████", menu.getEntry(0));
         assertTrue(menu.isSelectedStart());
+        assertFalse(menu.isSelectedHelp());
         assertFalse(menu.isSelectedExit());
     }
 
     @Test
     public void testNextEntry(){
+        menu.nextEntry();
+        assertTrue(menu.isSelectedHelp());
         menu.nextEntry();
         assertTrue(menu.isSelectedExit());
         menu.nextEntry();
@@ -40,8 +43,9 @@ public class MenuTest {
 
     @Test
     public void testGetEntry(){
-        assertEquals("Start", menu.getEntry(0));
-        assertEquals("Exit", menu.getEntry(1));
+        assertEquals("██████\n██████\n██████\n██████", menu.getEntry(0));
+        assertEquals("██████\n██████\n██████\n██████", menu.getEntry(1));
+        assertEquals("██████\n██████\n██████\n██████", menu.getEntry(2));
     }
 
     @Test
@@ -51,6 +55,7 @@ public class MenuTest {
 
     @Test
     public void testIsSelectedExit() {
+        menu.nextEntry();
         menu.nextEntry();
         assertTrue(menu.isSelectedExit());
     }

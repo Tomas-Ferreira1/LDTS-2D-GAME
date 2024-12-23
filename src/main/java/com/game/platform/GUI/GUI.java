@@ -7,13 +7,6 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import java.io.IOException;
 
 public interface GUI {
-    void drawEnemy(Position position);
-
-    void drawCoin(Position position);
-
-    void drawPlayer(Position position);
-
-    void drawWall(Position position);
 
     void drawText(Position position, String s, String hashtag);
 

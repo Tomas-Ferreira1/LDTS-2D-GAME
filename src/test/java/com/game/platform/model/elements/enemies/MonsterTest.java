@@ -12,34 +12,42 @@ public class MonsterTest {
 
     @BeforeEach
     public void setUp() throws IOException {
-        monster = new Monster(5,5,6,4);
+        monster = new Monster(5, 5, 6, 4);
     }
 
     @Test
     public void testGetSpritePath() {
-        assertEquals("src/main/resources/Sprites/Enemies/monster.png", monster.getSpritePath());
+        assertEquals("src/main/resources/Sprites/Enemies/monsterLeft.png", monster.getSpritePath());
     }
 
     @Test
-    public void testInitialSideMovement(){
+    public void testGetSpritePathWhenRight() {
+        monster.setSideMovementRight();
+        assertEquals("src/main/resources/Sprites/Enemies/monsterRight.png", monster.getSpritePath());
+    }
+
+    @Test
+    public void testInitialSideMovement() {
         assertEquals("left", monster.getSideMovement());
     }
 
     @Test
-    public void testSetSideMovementLeft(){
+    public void testSetSideMovementLeft() {
         monster.setSideMovementLeft();
         assertEquals("left", monster.getSideMovement());
     }
 
     @Test
-    public void testSetSideMovementRight(){
+    public void testSetSideMovementRight() {
         monster.setSideMovementRight();
         assertEquals("right", monster.getSideMovement());
     }
 
     @Test
-    public void testChangeSideMovement(){
+    public void testChangeSideMovement() {
         monster.changeSideMovement();
-        assertEquals("right",monster.getSideMovement());
+        assertEquals("right", monster.getSideMovement());
+        monster.changeSideMovement();
+        assertEquals("left", monster.getSideMovement());
     }
 }

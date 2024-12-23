@@ -102,4 +102,37 @@ public class PlayerTest {
         assertFalse(player.isCooldownActive());
     }
 
+    @Test
+    public void testPutIsFinal() {
+        assertFalse(player.isFinal());
+        player.putIsFinal();
+        assertTrue(player.isFinal());
+    }
+
+    @Test
+    public void testFacingDirection() {
+        assertTrue(player.isFacingRight());
+        player.putFacingRight(false);
+        assertFalse(player.isFacingRight());
+    }
+
+    @Test
+    public void testVelocitySettersAndGetters() {
+        Vector newVelocity = new Vector(1.5, -2.0);
+        player.setVelocity(newVelocity);
+        assertEquals(1.5, player.getVelocity().x());
+        assertEquals(-2.0, player.getVelocity().y());
+    }
+
+    @Test
+    public void testAccelaration() {
+        assertEquals(0.8, player.getAccelarationX());
+        assertEquals(3.0, player.getAccelarationY());
+    }
+
+    @Test
+    public void testMaxVelocity() {
+        assertEquals(3.0, player.getMaxVelocityX());
+        assertEquals(3.0, player.getMaxVelocityY());
+    }
 }

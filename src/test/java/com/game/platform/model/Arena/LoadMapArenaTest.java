@@ -22,7 +22,7 @@ public class LoadMapArenaTest {
 
     @Test
     public void testGetWidth() {
-        assertEquals(187, loadMapArena.getWidth());
+        assertEquals(195, loadMapArena.getWidth());
     }
 
     @Test

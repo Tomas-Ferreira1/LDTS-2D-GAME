@@ -14,12 +14,12 @@ public class GameState extends State<Arena> {
     }
 
     @Override
-    protected View<Arena> getView() {
+    public View<Arena> getView() {
         return new GameView(getModel());
     }
 
     @Override
-    protected Controller<Arena> getController() {
+    public Controller<Arena> getController() {
         return new ArenaController(getModel());
     }
 
