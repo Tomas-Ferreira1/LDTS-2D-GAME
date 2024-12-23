@@ -13,7 +13,7 @@ import java.util.Map;
 
 import static org.mockito.Mockito.*;
 
-class BackgroundViewTest {
+public class BackgroundViewTest {
 
     private BackgroundView backgroundView;
     private Background mockBackground;

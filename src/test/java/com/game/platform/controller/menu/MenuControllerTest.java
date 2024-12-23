@@ -12,7 +12,7 @@ import java.io.IOException;
 
 import static org.mockito.Mockito.*;
 
-class MenuControllerTest {
+public class MenuControllerTest {
     private Menu menu;
     private MenuController controller;
     private Application application;

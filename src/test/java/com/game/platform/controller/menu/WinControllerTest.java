@@ -11,7 +11,7 @@ import java.io.IOException;
 
 import static org.mockito.Mockito.*;
 
-class WinControllerTest {
+public class WinControllerTest {
     private WinMenu winMenu;
     private WinController controller;
     private Application application;
