@@ -30,5 +30,8 @@ application {
 pitest {
     junit5PluginVersion = '1.2.0'
     pitestVersion = '1.15.0'
-    excludedClasses = ["com.game.platform.GUI"]
+    excludedClasses = [
+            "com.game.platform.GUI.LanternaGUI",
+            "com.game.platform.view.sprites.Sprite"
+    ]
 }
